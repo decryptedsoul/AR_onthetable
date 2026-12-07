@@ -2,6 +2,48 @@
 
 This file records significant planning and implementation decisions and their tradeoffs. A React/FastAPI website prototype exists; actual AR and physical-device validation remain pending.
 
+### Isolated P0 quality checks without changing the deployed stack
+
+**Date:** 2026-12-07
+
+**Status:** Implemented locally; hosted CI and PostgreSQL execution pending
+
+**Files:** [CI](./.github/workflows/checks.yml), [Browser configuration](./coconut-grove/frontend/playwright.config.ts), [Progress](./IMPLEMENTATION_STATUS.md)
+
+In the context of starting the approved phased implementation,
+facing a working TypeScript 7 app without lint/browser CI and a previous SQLite-only deployment defect,
+we added Oxlint, Playwright/axe with a temporary local catalog, token contrast checks and a dedicated PostgreSQL CI test,
+to establish repeatable evidence without touching live data or forcing incompatible TypeScript ESLint peers,
+accepting that framework wording, rendered component audits and PostgreSQL/RLS evidence remain explicit acceptance gates.
+
+### Preserve every original PBI in the full phased delivery plan
+
+**Date:** 2026-12-07
+
+**Status:** Planning deliverables created; scope amendments remain proposed
+
+**Files:** [Phased plan](./WEBSITE_PHASED_PLAN.md), [Traceability](./WEBSITE_PHASE_TRACEABILITY.csv)
+
+In the context of the user's request for a comprehensive phased plan accounting for every CSV PBI,
+facing a narrower earlier pilot proposal and dependencies between MVP reviews and later moderation/photos/votes,
+we assigned each of the 51 original PBIs exactly one owning phase while preserving original acceptance and separating proposed amendments and extra AR work,
+to make scope and cross-phase completion auditable,
+accepting a larger delivery scope than the earlier pilot and explicit decision gates for the three Later items.
+
+### Reconcile the backlog against the implemented stack
+
+**Date:** 2026-12-07
+
+**Status:** Review deliverables implemented; proposed release scope requires G0 alignment
+
+**Files:** [Release plan](./FUNCTIONAL_RELEASE_PLAN.md), [Reviewed backlog](./AR_Menu_PBI_Reviewed.csv)
+
+In the context of reviewing the application and 51-item CSV for functional delivery,
+facing stale Next.js/Supabase/image-sequence assumptions and missing real-dish AR release gates,
+we organized the work around the existing React/FastAPI/Neon/model-viewer foundation and preserved original CSV criteria alongside proposed revisions,
+to deliver dependency-based goals without an unnecessary stack rewrite,
+accepting explicit product alignment on revised scope and physical restaurant/device validation before completion claims.
+
 ---
 
 ### Progressive enhancement for mobile table preview
@@ -116,3 +158,18 @@ we chose two Vercel project roots with explicit route configuration, PostgreSQL-
 to retain the existing application architecture while releasing database client connections after requests,
 accepting separate environment/CORS setup and explicit migration/import steps before deployment.
 Local SQLite and traditional server pooling remain available. Sixteen backend tests, the frontend production build and Alembic schema check pass; no actual Neon connection or Vercel deployment is claimed.
+
+### Prepare Vercel frontend with Render API hosting
+
+**Date:** 2026-12-07
+
+**Status:** Locally validated; cloud deployment and PostgreSQL connection unverified
+
+**Files:** [Blueprint](./render.yaml), [Deployment guide](./coconut-grove/DEPLOYMENT_VERCEL_RENDER.md), [Settings](./coconut-grove/backend/app/config.py)
+
+In the context of the user's request to debug backend tests and check Vercel frontend/Render backend hosting,
+facing a nonportable virtual environment and no Render configuration,
+we repaired the ignored environment with the available Python 3.13.17 and prepared a Render API Blueprint with PostgreSQL required and explicit migration/import steps,
+to preserve persistent data and the existing frontend/API contract,
+accepting manual release coordination and authenticated dashboard access for hosted validation.
+The previous two-Vercel-project configuration remains an alternative; Render uses standard server pooling rather than Vercel serverless NullPool. All 17 backend tests, pip dependency checks, Alembic schema check and frontend build pass locally.

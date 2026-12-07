@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "lint": "oxlint --deny-warnings src vite.config.ts playwright.config.ts tests",
+    "test:tokens": "node --test tests/tokens.test.mjs",
+    "test:e2e": "playwright test",
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1"
@@ -20,10 +23,13 @@
     "react-router-dom": "^7.18.5"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.2.1",
+    "oxlint": "^1.96.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.6"
   }

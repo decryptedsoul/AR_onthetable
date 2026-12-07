@@ -1,0 +1,52 @@
+﻿ID,Epic,PBI,Acceptance Criteria,Priority,Release,Status
+PBI-01,E1 Foundation,"Project scaffold (Next.js, TypeScript, Tailwind, lint, CI)",Runs from README steps; .env.example included,Must,MVP,Backlog
+PBI-02,E1 Foundation,Database schema + RLS,Migrations run clean; public reads published dishes only; writes admin-only,Must,MVP,Backlog
+PBI-03,E1 Foundation,Seed 12 sample dishes,"All 12 named dishes with price, ingredients, prep time, spice, diet, allergens; all flagged is_sample",Must,MVP,Backlog
+PBI-04,E1 Foundation,Design tokens and base components,"Palette, serif/sans type, cards, skeleton loaders; text contrast >= 4.5:1",Must,MVP,Backlog
+PBI-05,E1 Foundation,Restaurant settings,"Name, logo, hours, currency (default PKR) editable",Must,MVP,Backlog
+PBI-06,E2 Menu browsing,Category tabs,7 categories; horizontal scroll on mobile; keyboard operable,Must,MVP,Backlog
+PBI-07,E2 Menu browsing,Dish card,"Thumbnail, name, description, price, rating, prep time, spice, diet badges, Bestseller/Chef's Special, View in 360 button",Must,MVP,Backlog
+PBI-08,E2 Menu browsing,"Menu loading, empty and error states",Skeleton while loading; empty state; error with retry,Must,MVP,Backlog
+PBI-09,E2 Menu browsing,Search,"Real-time, debounced; matches name, ingredient and description",Must,MVP,Backlog
+PBI-10,E2 Menu browsing,Dietary and range filters,"Combinable: vegetarian, vegan, halal, gluten-free, dairy-free, spice, price, prep time, rating, bestseller; active-filter chips; clear all",Must,MVP,Backlog
+PBI-11,E2 Menu browsing,Allergen exclusion filter,"Tri-state logic (Contains / May contain / Unknown); unknown-allergen dishes flagged, never shown as safe",Must,MVP,Backlog
+PBI-12,E2 Menu browsing,Sold-out display,Sold-out dishes visible but clearly marked,Should,Release 2,Backlog
+PBI-13,E3 Dish detail and 360 viewer,Dish detail route/modal,Deep-linkable URL; full-screen on mobile; back button closes,Must,MVP,Backlog
+PBI-14,E3 Dish detail and 360 viewer,Image-sequence 360 viewer,Drag/swipe rotation; zoom; auto-rotate toggle; reset; fullscreen; 'Drag to rotate - Pinch to zoom' hint,Must,MVP,Backlog
+PBI-15,E3 Dish detail and 360 viewer,Progressive loading and performance budget,Assets load only on open; low-res first frame shown quickly; agreed byte/time budget met on throttled 4G,Must,MVP,Backlog
+PBI-16,E3 Dish detail and 360 viewer,Viewer accessibility,Button and arrow-key controls as drag alternative; reduced-motion disables auto-rotate; ARIA labels,Must,MVP,Backlog
+PBI-17,E3 Dish detail and 360 viewer,No-WebGL / no-sequence fallback,Static photo gallery; all dish info still usable,Must,MVP,Backlog
+PBI-18,E3 Dish detail and 360 viewer,Asset-loader abstraction,One interface supports image sequence now and GLB later; demo assets clearly labelled,Must,MVP,Backlog
+PBI-19,E3 Dish detail and 360 viewer,GLB viewer (Three.js / R3F),"Orbit, vertical angles, lighting, shadows; lazy-loaded",Could,Later,Backlog
+PBI-20,E3 Dish detail and 360 viewer,Dish info and ingredient chips,"Name, description, price, serving size, rating/count, availability; ingredients as chips",Must,MVP,Backlog
+PBI-21,E3 Dish detail and 360 viewer,Allergen panel,Nine configurable allergens with icon + text; Contains / May contain / Unknown; severe-allergy staff-confirmation notice always visible,Must,MVP,Backlog
+PBI-22,E3 Dish detail and 360 viewer,Prep time and spice level,Clock icon + range; spice 0-5 with icon + text label,Must,MVP,Backlog
+PBI-23,E3 Dish detail and 360 viewer,Nutrition,"Calories, protein, carbs, fat, serving size; labelled estimate; hidden if absent",Should,Release 2,Backlog
+PBI-24,E4 Home and QR,Lean homepage,"Logo, headline, subheading, both CTAs, popular, chef picks, hours; static hero",Must,MVP,Backlog
+PBI-25,E4 Home and QR,QR deep link and table parameter,/menu?table=12 opens menu and shows table number; invalid value ignored safely; no login needed,Must,MVP,Backlog
+PBI-26,E4 Home and QR,Floating navigation,Menu and Favorites; large touch targets,Must,MVP,Backlog
+PBI-27,E4 Home and QR,Favorites,Stored on device; survives reload; no account,Should,Release 2,Backlog
+PBI-28,E4 Home and QR,Order basket,Out of scope for v1 (needs ordering decision),Could,Later,Backlog
+PBI-29,E5 Reviews,Rating summary,"Average, count, distribution chart with text values",Must,MVP,Backlog
+PBI-30,E5 Reviews,Review list and sorting,"Recent, highest, lowest, most helpful; name, text, date, photos",Must,MVP,Backlog
+PBI-31,E5 Reviews,Submit review,"Taste, presentation, portion, value ratings plus text; validation; rate limit/captcha; pending until approved",Should,Release 2,Backlog
+PBI-32,E5 Reviews,Review photo upload,Type/size limits; moderation before public display,Should,Release 2,Backlog
+PBI-33,E5 Reviews,Helpful votes,One vote per device/session; feeds most-helpful sort,Should,Release 2,Backlog
+PBI-34,E5 Reviews,Verified diner badge,Deferred until a verification method exists,Could,Later,Backlog
+PBI-35,E6 Recommendations,Preference quiz,"Optional, skippable; craving, spice, dietary restrictions, budget; rule-based results honouring allergen logic",Should,Release 2,Backlog
+PBI-36,E6 Recommendations,Curated pairings,Admin sets similar dishes and drink/dessert pairings; shown on dish page,Should,Release 2,Backlog
+PBI-37,E7 Admin dashboard,Admin auth and authorization,Supabase Auth; protected routes; RLS enforced server-side,Must,MVP,Backlog
+PBI-38,E7 Admin dashboard,Dish and category CRUD,Create/edit/soft-delete; draft vs published; validation,Must,MVP,Backlog
+PBI-39,E7 Admin dashboard,Allergen completeness gate,Cannot publish unless every allergen has an explicit status,Must,MVP,Backlog
+PBI-40,E7 Admin dashboard,Media upload,"Photos, GLB and batch image sequence; type/size validation; WebP compression; frame-order check",Must,MVP,Backlog
+PBI-41,E7 Admin dashboard,Availability toggle,Change reaches the public menu within the agreed window,Must,MVP,Backlog
+PBI-42,E7 Admin dashboard,Review moderation,Approve/reject/delete; queue view,Should,Release 2,Backlog
+PBI-43,E7 Admin dashboard,Table QR generator,Per-table QR as printable PNG/SVG,Should,Release 2,Backlog
+PBI-44,E7 Admin dashboard,Analytics,"Tracks dish views, 360 opens/engagement, filter usage; dashboard with ratings and top dishes; consent noted",Should,Release 2,Backlog
+PBI-45,E8 Quality and delivery,WCAG 2.2 AA audit,axe clean plus manual keyboard and screen-reader pass; target size and dragging alternatives verified,Must,MVP,Backlog
+PBI-46,E8 Quality and delivery,Performance budgets,Lighthouse CI thresholds on mobile; dynamic imports confirmed,Must,MVP,Backlog
+PBI-47,E8 Quality and delivery,Automated tests,Playwright on phone/tablet/desktop viewports; viewer interaction tests; unit tests for filter and allergen logic,Must,MVP,Backlog
+PBI-48,E8 Quality and delivery,Security hardening,"RLS tests, upload validation, rate limiting, input sanitization",Must,MVP,Backlog
+PBI-49,E8 Quality and delivery,Link and button sweep,Zero dead links or non-functional buttons,Must,MVP,Backlog
+PBI-50,E8 Quality and delivery,Docs and deployment,"Project structure, schema, seed, env example, setup steps",Must,MVP,Backlog
+PBI-51,E8 Quality and delivery,Menu cache/revalidation,Revalidation window set; sold-out and price changes propagate in time,Should,Release 2,Backlog

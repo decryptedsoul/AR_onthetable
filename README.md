@@ -10,10 +10,16 @@ Follow the [application setup guide](./coconut-grove/README.md). Build the front
 
 ## Project documents
 
+- [Phase implementation progress](./IMPLEMENTATION_STATUS.md)
+- [Full phased website plan covering all 51 PBIs](./WEBSITE_PHASED_PLAN.md)
+- [Phase ownership and acceptance traceability](./WEBSITE_PHASE_TRACEABILITY.csv)
+- [Application review and goal based functional release plan](./FUNCTIONAL_RELEASE_PLAN.md)
+- [Reassessed PBI execution backlog](./AR_Menu_PBI_Reviewed.csv)
 - [Goals and requirements](./PROJECT_REQUIREMENTS.md)
 - [AR implementation plan](./AR_IMPLEMENTATION_PLAN.md)
 - [Architecture and future scaling](./coconut-grove/ARCHITECTURE.md)
 - [Vercel and Neon deployment guide](./coconut-grove/DEPLOYMENT_VERCEL_NEON.md)
+- [Vercel frontend and Render backend deployment](./coconut-grove/DEPLOYMENT_VERCEL_RENDER.md)
 - [Current pages, content sources and preview boundaries](./coconut-grove/PAGE_UPDATE.md)
 - [Brand palette](./COLOR_PALETTE.md)
 - [Decision log](./DECISIONS.md)
