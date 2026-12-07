@@ -20,6 +20,13 @@ export interface Dish {
   source_observed_on: string | null;
   is_sample: boolean;
   ar_status: 'planned';
+  available?: boolean | null;
+  photo_alt?: string;
+  allergen_states?: Record<string, 'contains' | 'may_contain' | 'unknown'>;
+  cross_contact_note?: string;
+  dietary_labels?: string[];
+  preparation_scope?: string | null;
+  preparation_updated_at?: string | null;
   portions: Portion[];
 }
 

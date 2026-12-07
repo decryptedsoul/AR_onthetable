@@ -11,12 +11,13 @@ from fastapi.testclient import TestClient
 from sqlalchemy import func, select, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
+from sqlalchemy.exc import DBAPIError
 
 from app.config import BACKEND_DIR, Settings
 from app.database import build_engine
 from app.import_menu import import_published_menu, SOURCE_FILE
 from app.main import create_app
-from app.models import Dish, Portion
+from app.models import CatalogEditor, Dish, Portion, Restaurant
 
 
 @unittest.skipUnless(os.getenv("TEST_POSTGRES_URL"), "Set TEST_POSTGRES_URL to a dedicated PostgreSQL test database")
@@ -45,6 +46,39 @@ class PostgresTests(unittest.TestCase):
                 self.assertGreater(len(longest), 100)
                 self.assertIsNotNone(session.get(Dish, longest))
                 self.assertIsNotNone(session.get(Portion, longest + "-listed"))
+                # Owner provisioning is distinct from the non-owner runtime path.
+                session.add(CatalogEditor(role_name=schema, restaurant_id="coconut-grove"))
+                session.add(Restaurant(id="policy-other", name="Other tenant", location="Test", instagram_url="", currency="PKR"))
+                session.get(Dish, longest).published = False
+                session.commit()
+            with engine.begin() as connection:
+                connection.execute(text(f'CREATE ROLE "{schema}" NOLOGIN NOSUPERUSER NOBYPASSRLS'))
+                connection.execute(text(f'GRANT USAGE ON SCHEMA "{schema}" TO "{schema}"'))
+                connection.execute(text(f'GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA "{schema}" TO "{schema}"'))
+            try:
+                with engine.begin() as connection:
+                    connection.execute(text(f'SET LOCAL ROLE "{schema}"'))
+                    # Explicitly provisioned editor can read its own draft.
+                    self.assertEqual(connection.scalar(text("SELECT count(*) FROM dishes WHERE id=:id"), {"id": longest}), 1)
+                    # Runtime principals cannot grant themselves access.
+                    with self.assertRaises(DBAPIError) as denied:
+                        with connection.begin_nested():
+                            connection.execute(text("INSERT INTO catalog_editors VALUES (:role, 'policy-other')"), {"role": schema})
+                    self.assertEqual(denied.exception.orig.sqlstate, "42501")
+                with engine.begin() as connection:
+                    connection.execute(text("DELETE FROM catalog_editors WHERE role_name=:role"), {"role": schema})
+                with engine.begin() as connection:
+                    connection.execute(text(f'SET LOCAL ROLE "{schema}"'))
+                    self.assertEqual(connection.scalar(text("SELECT count(*) FROM dishes WHERE id=:id"), {"id": longest}), 0)
+                    self.assertEqual(connection.execute(text("UPDATE dishes SET available=false")).rowcount, 0)
+                with engine.begin() as connection:
+                    # SET LOCAL must not leak through pooled connections.
+                    self.assertNotEqual(connection.scalar(text("SELECT current_user")), schema)
+                    connection.execute(text("UPDATE dishes SET published=true WHERE id=:id"), {"id": longest})
+            finally:
+                with engine.begin() as connection:
+                    connection.execute(text(f'DROP OWNED BY "{schema}"'))
+                    connection.execute(text(f'DROP ROLE "{schema}"'))
             with TestClient(create_app(Settings(database_url=isolated_url))) as client:
                 self.assertEqual(client.get("/api/ready").status_code, 200)
                 menu = client.get("/api/v1/restaurants/coconut-grove/menu").json()

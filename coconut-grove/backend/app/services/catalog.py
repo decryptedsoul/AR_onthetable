@@ -1,6 +1,7 @@
 from fastapi import HTTPException
 
 from ..models import Dish
+from ..content import ALLERGENS
 from ..repositories.catalog import CatalogRepository
 from ..schemas import DishRead, MenuRead, RestaurantRead
 
@@ -13,6 +14,11 @@ def serialize_dish(dish: Dish) -> DishRead:
         preparation_minutes=(dish.preparation_min, dish.preparation_max) if dish.preparation_min is not None and dish.preparation_max is not None else None,
         source_url=dish.source_url, source_observed_on=dish.source_observed_on,
         spice_level=dish.spice_level, is_sample=dish.is_sample, portions=dish.portions,
+        available=dish.available, photo_alt=dish.photo_alt,
+        allergen_states={key: dish.allergen_states.get(key, "unknown") for key in ALLERGENS},
+        cross_contact_note=dish.cross_contact_note, dietary_labels=dish.dietary_labels,
+        preparation_scope=dish.preparation_scope, preparation_updated_at=dish.preparation_updated_at,
+        content_approved_by=dish.content_approved_by,
     )
 
 

@@ -22,6 +22,13 @@ class Category(Base):
     position: Mapped[int] = mapped_column(Integer)
 
 
+class CatalogEditor(Base):
+    """Provisioned by the migration operator, never by public API clients."""
+    __tablename__ = "catalog_editors"
+    role_name: Mapped[str] = mapped_column(String(63), primary_key=True)
+    restaurant_id: Mapped[str] = mapped_column(ForeignKey("restaurants.id"), primary_key=True)
+
+
 class Dish(Base):
     __tablename__ = "dishes"
     __table_args__ = (
@@ -43,6 +50,14 @@ class Dish(Base):
     source_observed_on: Mapped[str | None] = mapped_column(String(10), nullable=True)
     is_sample: Mapped[bool] = mapped_column(Boolean, default=True)
     published: Mapped[bool] = mapped_column(Boolean, default=True)
+    available: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    photo_alt: Mapped[str] = mapped_column(String(500), default="")
+    allergen_states: Mapped[dict[str, str]] = mapped_column(JSON, default=dict)
+    cross_contact_note: Mapped[str] = mapped_column(Text, default="")
+    dietary_labels: Mapped[list[str]] = mapped_column(JSON, default=list)
+    preparation_scope: Mapped[str | None] = mapped_column(String(300), nullable=True)
+    preparation_updated_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    content_approved_by: Mapped[str | None] = mapped_column(String(160), nullable=True)
     position: Mapped[int] = mapped_column(Integer)
     category: Mapped[Category] = relationship(lazy="raise")
     portions: Mapped[list["Portion"]] = relationship(

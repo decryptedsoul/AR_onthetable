@@ -2,6 +2,20 @@
 
 This file records significant planning and implementation decisions and their tradeoffs. A React/FastAPI website prototype exists; actual AR and physical-device validation remain pending.
 
+### Unknown-safe P1 content and isolated demonstration catalog
+
+**Date:** 2026-12-07
+
+**Status:** Implemented locally; PostgreSQL policy execution awaits approval-gated CI push
+
+**Files:** [Content contract](./coconut-grove/backend/app/content.py), [Demo fixtures](./coconut-grove/backend/app/seed_demo.py), [Policies and operating constraints](./coconut-grove/backend/CATALOG_SECURITY.md)
+
+In the context of P1's trustworthy-content and published-only database requirements,
+facing unconfirmed source data and a production runtime that currently uses owner credentials,
+we preserved explicit unknowns, added a shared publication validator and separate fictional restaurant fixtures, and implemented policies for non-owner public/scoped-editor principals,
+to prevent fixture data or inferred allergen/availability claims from becoming production facts,
+accepting that P2 must provision least-privileged runtime identities and wire every staff publication route before production RLS enforcement is claimed.
+
 ### Isolated P0 quality checks without changing the deployed stack
 
 **Date:** 2026-12-07
