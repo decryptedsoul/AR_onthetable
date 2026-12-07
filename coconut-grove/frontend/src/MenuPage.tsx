@@ -8,7 +8,7 @@ import {MenuSkeleton} from './MenuSkeleton';
 
 
 function initialSaved(): string[] {
-  try {const value: unknown = JSON.parse(localStorage.getItem('grove-saved') || '[]'); return Array.isArray(value) ? [...new Set(value.filter((id): id is string => typeof id === 'string' && id.length > 0 && id.length <= 100))].slice(0,100) : [];} catch {return [];}
+  try {const value: unknown = JSON.parse(localStorage.getItem('grove-saved') || '[]'); return Array.isArray(value) ? [...new Set(value.filter((id): id is string => typeof id === 'string' && id.length > 0 && id.length <= 200))].slice(0,100) : [];} catch {return [];}
 }
 
 export default function MenuPage() {

@@ -28,7 +28,7 @@ class Dish(Base):
         CheckConstraint("spice_level >= 0 AND spice_level <= 5", name="ck_dishes_spice"),
         CheckConstraint("preparation_min >= 0 AND preparation_max >= preparation_min", name="ck_dishes_preparation"),
     )
-    id: Mapped[str] = mapped_column(String(100), primary_key=True)
+    id: Mapped[str] = mapped_column(String(200), primary_key=True)
     restaurant_id: Mapped[str] = mapped_column(ForeignKey("restaurants.id"), index=True)
     category_id: Mapped[str] = mapped_column(ForeignKey("categories.id"), index=True)
     name: Mapped[str] = mapped_column(String(160))
@@ -53,7 +53,7 @@ class Dish(Base):
 class Portion(Base):
     __tablename__ = "portions"
     __table_args__ = (CheckConstraint("price_minor >= 0", name="ck_portions_price"),)
-    id: Mapped[str] = mapped_column(String(120), primary_key=True)
+    id: Mapped[str] = mapped_column(String(220), primary_key=True)
     dish_id: Mapped[str] = mapped_column(ForeignKey("dishes.id"), index=True)
     label: Mapped[str] = mapped_column(String(80))
     quantity: Mapped[str] = mapped_column(String(240))

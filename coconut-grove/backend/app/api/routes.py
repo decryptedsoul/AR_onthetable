@@ -31,7 +31,7 @@ def menu(
     category: Annotated[str | None, Query(max_length=100)] = None,
     limit: Annotated[int, Query(ge=1, le=100)] = 24,
     offset: Annotated[int, Query(ge=0)] = 0,
-    dish_ids: Annotated[list[Annotated[str, StringConstraints(max_length=100)]] | None, Query(max_length=100)] = None,
+    dish_ids: Annotated[list[Annotated[str, StringConstraints(max_length=200)]] | None, Query(max_length=100)] = None,
 ):
     return catalog.menu(restaurant_id, q, category, limit, offset, dish_ids)
 

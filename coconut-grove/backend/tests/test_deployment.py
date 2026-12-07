@@ -11,6 +11,23 @@ from app.database import build_engine
 
 
 class DeploymentTests(unittest.TestCase):
+    def test_render_rejects_ephemeral_database_and_keeps_server_pool(self):
+        for value in ("", "sqlite:///local.db", "invalid-secret-value"):
+            with self.subTest(value=value), patch.dict(os.environ, {"VERCEL":"", "RENDER":"true", "DATABASE_URL":value}):
+                with self.assertRaisesRegex(RuntimeError, "Render requires DATABASE_URL") as result:
+                    Settings.from_env()
+                self.assertNotIn("invalid-secret-value", str(result.exception))
+        with patch.dict(os.environ, {"VERCEL":"", "RENDER":"true", "DATABASE_URL":"postgresql://role:password@localhost/db?sslmode=require"}):
+            settings = Settings.from_env()
+            self.assertFalse(settings.serverless)
+            engine = build_engine(settings.database_url, serverless=settings.serverless)
+            try:
+                self.assertNotIsInstance(engine.pool, NullPool)
+                self.assertEqual(engine.url.drivername, "postgresql+psycopg")
+                self.assertEqual(engine.url.query["sslmode"], "require")
+            finally:
+                engine.dispose()
+
     def test_vercel_requires_postgres_without_exposing_credentials(self):
         for value in ("", "sqlite:///local.db", "invalid-secret-value"):
             with self.subTest(value=value), patch.dict(os.environ, {"VERCEL":"1", "DATABASE_URL":value}):

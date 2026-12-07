@@ -19,14 +19,16 @@ class Settings:
     def from_env(cls) -> "Settings":
         defaults = cls()
         serverless = os.getenv("VERCEL") == "1"
+        render = os.getenv("RENDER") == "true"
         database_url = os.getenv("DATABASE_URL", "").strip()
-        if serverless:
+        if serverless or render:
             try:
                 postgres = make_url(database_url).get_backend_name() in {"postgres", "postgresql"}
             except (ArgumentError, ValueError):
                 postgres = False
             if not postgres:
-                raise RuntimeError("Vercel requires DATABASE_URL pointing to PostgreSQL. Set it on the backend project and redeploy.")
+                host = "Vercel" if serverless else "Render"
+                raise RuntimeError(f"{host} requires DATABASE_URL pointing to PostgreSQL. Set it on the backend project and redeploy.")
         return cls(
             database_url=database_url or defaults.database_url,
             frontend_dir=Path(os.getenv("FRONTEND_DIR", str(defaults.frontend_dir))).resolve(),

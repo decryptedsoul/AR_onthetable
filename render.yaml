@@ -1,0 +1,19 @@
+# Supply an existing PostgreSQL URL and the exact Vercel frontend origin.
+# Migrate/import explicitly before deploying; see deployment guide.
+services:
+  - type: web
+    name: ar-onthetable-api
+    runtime: python
+    plan: free
+    rootDir: coconut-grove/backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/ready
+    autoDeployTrigger: off
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.17
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

@@ -22,6 +22,19 @@ PREFIX = "/api/v1/restaurants/coconut-grove"
 
 
 class CatalogTests(unittest.TestCase):
+    def test_long_sourced_ids_fit_schema_and_favorites(self):
+        from sqlalchemy import inspect
+        source = json.loads(SOURCE_FILE.read_text(encoding="utf-8"))
+        longest = max(source["items"], key=lambda item: len(item["id"]))["id"]
+        self.assertGreater(len(longest), 100)
+        columns = {column["name"]: column for column in inspect(self.app.state.engine).get_columns("dishes")}
+        self.assertLessEqual(len(longest), columns["id"]["type"].length)
+        with Session(self.app.state.engine) as session:
+            import_published_menu(session)
+        response = self.client.get(PREFIX + "/menu", params={"dish_ids":longest})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["dishes"][0]["id"], longest)
+
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
         self.url = f"sqlite:///{Path(self.directory.name).as_posix()}/test.db"
