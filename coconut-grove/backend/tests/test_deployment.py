@@ -66,6 +66,7 @@ class DeploymentTests(unittest.TestCase):
         self.assertEqual(frontend["rewrites"], [
             {"source":"/menu", "destination":"/index.html"},
             {"source":"/preview", "destination":"/index.html"},
+            {"source":"/staff", "destination":"/index.html"},
         ])
         self.assertNotIn("env", frontend)
 

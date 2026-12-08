@@ -2,11 +2,39 @@
 
 This file records significant planning and implementation decisions and their tradeoffs. A React/FastAPI website prototype exists; actual AR and physical-device validation remain pending.
 
+### Dedicated Free Supabase project for authentication and media
+
+**Date:** 2026-12-07
+
+**Status:** Project provisioned with user authorization; P2 application changes remain local
+
+**Files:** [Project setup](./coconut-grove/SUPABASE_SETUP.md), [Staff workspace](./coconut-grove/frontend/src/StaffPage.tsx), [Staff API](./coconut-grove/backend/app/api/staff.py)
+
+In the context of the user's instruction to create another project and continue the plan,
+facing two unrelated inactive Supabase projects and ambiguous existing organization billing,
+we created AR on the Table in a separate default-Free organization in Singapore, saved public configuration locally and retained Render for the catalog,
+to isolate new identity/media resources without changing other projects or the live app,
+accepting separate staff and least-privileged database-role provisioning before P2 can be fully verified.
+
+### Fail closed while P2 staff identity is provisioned
+
+**Date:** 2026-12-07
+
+**Status:** Local authentication foundation implemented; P2 remains in progress
+
+**Files:** [Verifier](./coconut-grove/backend/app/auth.py), [Session endpoint](./coconut-grove/backend/app/api/staff.py), [Membership migration](./coconut-grove/backend/migrations/versions/0006_staff_memberships.py)
+
+In the context of beginning P2 after P1's successful hosted verification,
+facing missing Supabase configuration and the need to bind verified identities to restaurant-scoped database roles,
+we implemented asymmetric JWKS verification with PyJWT/cryptography and explicit operator-provisioned memberships, rejecting unconfigured access and privileged PostgreSQL runtime principals,
+to establish a testable authorization boundary without a public admin fallback,
+accepting that real project keys, staff provisioning, dashboard/CRUD/media work and hosted P2 verification are still required.
+
 ### Unknown-safe P1 content and isolated demonstration catalog
 
 **Date:** 2026-12-07
 
-**Status:** Implemented locally; PostgreSQL policy execution awaits approval-gated CI push
+**Status:** Pushed with user approval; hosted PostgreSQL and browser checks passed on 430716f
 
 **Files:** [Content contract](./coconut-grove/backend/app/content.py), [Demo fixtures](./coconut-grove/backend/app/seed_demo.py), [Policies and operating constraints](./coconut-grove/backend/CATALOG_SECURITY.md)
 
@@ -20,7 +48,7 @@ accepting that P2 must provision least-privileged runtime identities and wire ev
 
 **Date:** 2026-12-07
 
-**Status:** Implemented locally; hosted CI and PostgreSQL execution pending
+**Status:** Pushed with user approval; hosted frontend/backend verification passed on 805984e
 
 **Files:** [CI](./.github/workflows/checks.yml), [Browser configuration](./coconut-grove/frontend/playwright.config.ts), [Progress](./IMPLEMENTATION_STATUS.md)
 

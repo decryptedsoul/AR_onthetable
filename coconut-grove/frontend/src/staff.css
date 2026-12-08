@@ -1,0 +1,18 @@
+.staff-page { max-width: 1100px; margin-inline: auto; padding: 24px var(--gutter) 72px; }
+.staff-page h1 { font: 400 clamp(38px, 5vw, 64px)/1.1 var(--serif); color: var(--green); }
+.staff-page h2 { font: 400 32px/1.2 var(--serif); margin-bottom: 18px; }
+.staff-page h3 { font-size: 22px; }
+.staff-page section { margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
+.staff-login { max-width: 520px; }
+.staff-form { display: grid; gap: 18px; margin-block: 20px; }
+.staff-form label { display: grid; gap: 6px; font-size: 14px; }
+.staff-form input, .staff-form textarea, .staff-form select { min-height: 44px; width: 100%; border: 1px solid var(--muted); border-radius: var(--radius); background: var(--ivory); padding: 10px; }
+.staff-form textarea { min-height: 100px; resize: vertical; }
+.staff-form fieldset { border: 1px solid var(--line); padding: 18px; display: grid; gap: 14px; min-width: 0; }
+.staff-form legend { padding-inline: 6px; }
+.staff-form .staff-checkbox { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.staff-checkbox input { width: 20px; min-height: 20px; }
+.staff-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.staff-actions button { min-height: 44px; }
+.staff-dishes { padding: 0; list-style: none; }
+.staff-dishes li { padding-block: 24px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }

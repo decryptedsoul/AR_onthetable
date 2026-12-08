@@ -14,6 +14,7 @@ class Settings:
     frontend_dir: Path = PROJECT_DIR / "frontend" / "dist"
     cors_origins: tuple[str, ...] = ()
     serverless: bool = False
+    supabase_url: str = ""
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -34,4 +35,5 @@ class Settings:
             frontend_dir=Path(os.getenv("FRONTEND_DIR", str(defaults.frontend_dir))).resolve(),
             cors_origins=tuple(x.strip() for x in os.getenv("CORS_ORIGINS", "").split(",") if x.strip()),
             serverless=serverless,
+            supabase_url=os.getenv("SUPABASE_URL", "").strip().rstrip("/"),
         )

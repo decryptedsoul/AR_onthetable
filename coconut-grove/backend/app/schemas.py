@@ -11,6 +11,8 @@ class RestaurantRead(BaseModel):
     location: str
     instagram_url: str
     currency: str
+    logo_url: str = ""
+    hours: str = ""
 
 
 class CategoryRead(BaseModel):

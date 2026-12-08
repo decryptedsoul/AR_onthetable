@@ -1,4 +1,4 @@
-from sqlalchemy import Boolean, CheckConstraint, ForeignKey, Integer, JSON, String, Text, UniqueConstraint
+from sqlalchemy import Boolean, CheckConstraint, ForeignKey, ForeignKeyConstraint, Integer, JSON, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .database import Base
@@ -11,6 +11,8 @@ class Restaurant(Base):
     location: Mapped[str] = mapped_column(String(240))
     instagram_url: Mapped[str] = mapped_column(String(500))
     currency: Mapped[str] = mapped_column(String(3), default="PKR")
+    logo_url: Mapped[str] = mapped_column(String(500), default="")
+    hours: Mapped[str] = mapped_column(String(1000), default="")
 
 
 class Category(Base):
@@ -20,6 +22,7 @@ class Category(Base):
     restaurant_id: Mapped[str] = mapped_column(ForeignKey("restaurants.id"), index=True)
     name: Mapped[str] = mapped_column(String(80))
     position: Mapped[int] = mapped_column(Integer)
+    deleted_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
 
 
 class CatalogEditor(Base):
@@ -27,6 +30,19 @@ class CatalogEditor(Base):
     __tablename__ = "catalog_editors"
     role_name: Mapped[str] = mapped_column(String(63), primary_key=True)
     restaurant_id: Mapped[str] = mapped_column(ForeignKey("restaurants.id"), primary_key=True)
+
+
+class StaffMembership(Base):
+    __tablename__ = "staff_memberships"
+    __table_args__ = (
+        ForeignKeyConstraint(["role_name", "restaurant_id"], ["catalog_editors.role_name", "catalog_editors.restaurant_id"]),
+        CheckConstraint("role IN ('editor', 'admin')", name="ck_staff_role"),
+    )
+    user_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    restaurant_id: Mapped[str] = mapped_column(String(80), primary_key=True)
+    role_name: Mapped[str] = mapped_column(String(63))
+    role: Mapped[str] = mapped_column(String(10))
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
 
 
 class Dish(Base):
@@ -59,6 +75,7 @@ class Dish(Base):
     preparation_updated_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
     content_approved_by: Mapped[str | None] = mapped_column(String(160), nullable=True)
     position: Mapped[int] = mapped_column(Integer)
+    deleted_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
     category: Mapped[Category] = relationship(lazy="raise")
     portions: Mapped[list["Portion"]] = relationship(
         back_populates="dish", order_by="Portion.position", cascade="all, delete-orphan", lazy="raise"
@@ -75,3 +92,13 @@ class Portion(Base):
     price_minor: Mapped[int | None] = mapped_column(Integer, nullable=True)
     position: Mapped[int] = mapped_column(Integer)
     dish: Mapped[Dish] = relationship(back_populates="portions")
+
+
+class CatalogAudit(Base):
+    __tablename__ = "catalog_audit"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    restaurant_id: Mapped[str] = mapped_column(ForeignKey("restaurants.id"), index=True)
+    actor_id: Mapped[str] = mapped_column(String(36))
+    action: Mapped[str] = mapped_column(String(40))
+    target_id: Mapped[str] = mapped_column(String(220))
+    occurred_at: Mapped[str] = mapped_column(String(40))

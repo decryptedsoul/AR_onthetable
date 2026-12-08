@@ -42,14 +42,27 @@ PostgreSQL tests require TEST_POSTGRES_URL rather than DATABASE_URL. Use a dedic
 - P1 can implement schema and explicit Unknown semantics independently. Restaurant approval is needed for production recipe/diet/allergen facts; fictional fixtures remain flagged samples.
 - A responsible operator must select durable PostgreSQL hosting before the existing free database expires on 6 January 2027. No paid upgrade was made during P0.
 
-## P1 implemented locally for review
+## P1 approved pushed and verified
 
 Implemented: explicit typed allergen/preparation/dietary/availability content contract; additive content migration preserving imported unknowns; public serialization; shared validated publisher and negative tests; twelve isolated complete fictional fixtures across seven categories; persistent allergen/preparation display components; and PostgreSQL public-read/scoped-editor policies with non-owner role tests. Existing imported reference records are not silently re-approved or rewritten. Availability remains unknown until confirmed. The staff publishing route will consume the validated publisher in P2; no write endpoint is exposed in this phase.
 
 Local backend results: 23 passed, one PostgreSQL integration test skipped without TEST_POSTGRES_URL. Frontend lint/typecheck/build and six browser tests pass; tests cover nine Unknown statuses, severe-allergy notice, dialog axe checks and the existing guest flow. Screenshots are test artifacts, not production media.
 
-P1 has not been pushed. The new PostgreSQL policy/migration test must execute on hosted CI after the user-approved push; P0 PostgreSQL success does not establish that the new P1 policies pass. Treat P1 as locally reviewed, not PostgreSQL-verified or deployed, until that check succeeds. Runtime non-owner credential provisioning and staff API integration remain explicit P2 deployment prerequisites; current owner credentials bypass RLS, as documented in the security guide.
+User approved the P1 push. Commit [430716f](https://github.com/decryptedsoul/AR_onthetable/commit/430716f8c463af8733d0bd6399353d148437abbf) is on deploy/ar-onthetable-render. [Hosted run 2](https://github.com/decryptedsoul/AR_onthetable/actions/runs/47826214270) passed both backend and frontend jobs, including actual PostgreSQL policy/migration/non-owner role checks and browser tests. Production migrations and runtime credentials remain unchanged; source-level policy verification is not a claim of deployed RLS enforcement.
 
-Approval gate: push P1 only after explicit user approval, fix any hosted verification failures, then begin P2. Do not apply these migrations or replace production credentials merely because a source push was approved.
+## P2 in progress locally
 
-Live deployments are unchanged by this local baseline work.
+Implemented locally: asymmetric Supabase JWT signature/issuer/audience/expiry verification, operator-provisioned active memberships, protected staff sessions, settings/category/dish draft CRUD, publish/unpublish, availability changes, soft deletion and transactional audit records. A lazy-loaded /staff workspace provides official-client sign-in, settings/category operations and a single-portion draft editor with nine allergen declarations. Existing multi-portion dishes are guarded rather than overwritten. Staff access fails closed if identity configuration is missing and rejects privileged PostgreSQL runtime credentials.
+
+Validation: 29 local backend tests passed; one PostgreSQL integration test skipped without a dedicated local test database. Tests cover cryptographic/session rejection, scoped memberships, settings permissions, draft/publication/availability/archive lifecycle, missing content and audit records. Nine browser tests pass across phone/tablet/desktop, including accessible staff sign-in and invalid-login rejection against a fictional auth origin. Lint, TypeScript build and dependency checks pass. The authenticated staff editor and new P2 PostgreSQL migrations have not yet received hosted end-to-end verification.
+
+Supabase provisioning: user authorized a dedicated project; AR on the Table is ACTIVE_HEALTHY in Singapore under its own default-Free organization. Reference muajkmigwrkuszbsxjvn. Public connection settings are saved only in ignored local environment files; public ES256 signing keys were checked. Existing Supabase projects and the Render catalog were not changed. See [project setup](./coconut-grove/SUPABASE_SETUP.md).
+
+Remaining P2 work: multi-portion editor and draft preview, category rename UI, media upload/validation/approval and storage policies, administrator identity/membership and non-owner runtime-role provisioning, real login verification, freshness evidence and hosted PostgreSQL checks. The intended initial administrator email has been requested; no invitation email was sent or membership assigned. No service-role key or password belongs in chat or frontend configuration.
+
+Approval gate: finish and test P2, report results, then wait for explicit approval before pushing it. P2 has not been pushed or deployed. The user's subsequent instruction explicitly starts P3 locally while outstanding owner inputs/P2 work are tracked; it does not approve pushing either phase.
+
+
+## Source push authorization
+
+On 8 December 2026 the user authorized publishing current phase work packages one by one. P2 is an implementation checkpoint, not full phase acceptance. Media uploads, staff provisioning, multi-portion editing and real-account verification remain open. No production deployment is authorized by this push.

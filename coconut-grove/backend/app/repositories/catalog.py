@@ -13,13 +13,13 @@ class CatalogRepository:
 
     def categories(self, restaurant_id: str):
         return self.session.scalars(
-            select(Category).where(Category.restaurant_id == restaurant_id,
-                Category.id.in_(select(Dish.category_id).where(Dish.restaurant_id == restaurant_id, Dish.published.is_(True))))
+            select(Category).where(Category.restaurant_id == restaurant_id, Category.deleted_at.is_(None),
+                Category.id.in_(select(Dish.category_id).where(Dish.restaurant_id == restaurant_id, Dish.published.is_(True), Dish.deleted_at.is_(None))))
             .order_by(Category.position, Category.id)
         ).all()
 
     def dishes(self, restaurant_id: str, query: str, category: str | None, limit: int, offset: int, dish_ids: list[str] | None = None):
-        filters = [Dish.restaurant_id == restaurant_id, Dish.published.is_(True)]
+        filters = [Dish.restaurant_id == restaurant_id, Dish.published.is_(True), Dish.deleted_at.is_(None)]
         if category:
             filters.append(Dish.category_id == category)
         if dish_ids is not None:
@@ -39,5 +39,5 @@ class CatalogRepository:
 
     def dish(self, restaurant_id: str, dish_id: str):
         return self.session.scalar(select(Dish).where(
-            Dish.id == dish_id, Dish.restaurant_id == restaurant_id, Dish.published.is_(True)
+            Dish.id == dish_id, Dish.restaurant_id == restaurant_id, Dish.published.is_(True), Dish.deleted_at.is_(None)
         ).options(joinedload(Dish.category), selectinload(Dish.portions)))
