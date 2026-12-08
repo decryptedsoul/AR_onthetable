@@ -10,6 +10,7 @@ Follow the [application setup guide](./coconut-grove/README.md). Build the front
 
 ## Project documents
 
+- [Your inputs and approvals checklist](./OWNER_DELIVERABLES.md)
 - [Supabase project and staff setup](./coconut-grove/SUPABASE_SETUP.md)
 - [Phase implementation progress](./IMPLEMENTATION_STATUS.md)
 - [Full phased website plan covering all 51 PBIs](./WEBSITE_PHASED_PLAN.md)

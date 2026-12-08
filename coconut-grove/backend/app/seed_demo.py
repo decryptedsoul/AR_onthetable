@@ -45,6 +45,7 @@ def seed_demo_catalog(session: Session):
                     dietary_labels=diets, preparation_min=10, preparation_max=20, preparation_scope="Fixture kitchen estimate excluding queue",
                     preparation_updated_at=datetime.now(timezone.utc).isoformat(), content_approved_by="fictional-fixture-only",
                     spice_level=spice, is_sample=True, available=True, published=False, position=position,
+                    bestseller=False, chef_special=False, nutrition=None,
                     portions=[Portion(id=f"{dish_id}-regular", label="Demo serving", quantity="One fictional serving", price_minor=50000, position=0)])
         publish_dish(dish)
         session.add(dish)

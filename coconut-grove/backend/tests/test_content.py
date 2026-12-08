@@ -12,6 +12,7 @@ class ContentTests(unittest.TestCase):
         return SimpleNamespace(
             name="Approved fixture", description="Explicitly fictional test content", image_url="/assets/platter.webp",
             photo_alt="Fixture serving", ingredients=["Fixture ingredient"], available=True,
+            bestseller=False, chef_special=False, nutrition=None,
             allergen_states={key: "unknown" for key in ALLERGENS}, cross_contact_note="Ask staff",
             dietary_labels=[], preparation_min=10, preparation_max=20,
             preparation_scope="Kitchen preparation excluding queue", preparation_updated_at="2026-12-07T10:00:00Z",
@@ -54,3 +55,11 @@ class ContentTests(unittest.TestCase):
                      {"dietary_labels": ["vegan", "vegan"]}, {"dietary_labels": ["inferred_safe"]}):
             with self.subTest(data=data), self.assertRaises(ValidationError):
                 DishContent(**data)
+
+    def test_nutrition_requires_serving_and_nonnegative_supplied_values(self):
+        valid = {"serving": "One fixture serving", "calories": 100, "protein_g": 5, "carbs_g": 10, "fat_g": 2}
+        self.assertEqual(DishContent(nutrition=valid).nutrition.calories, 100)
+        self.assertIsNone(DishContent().nutrition)
+        for data in ({**valid, "serving": ""}, {**valid, "fat_g": -1}, {**valid, "calories": float("inf")}):
+            with self.subTest(data=data), self.assertRaises(ValidationError):
+                DishContent(nutrition=data)

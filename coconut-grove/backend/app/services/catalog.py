@@ -4,6 +4,7 @@ from ..models import Dish
 from ..content import ALLERGENS
 from ..repositories.catalog import CatalogRepository
 from ..schemas import DishRead, MenuRead, RestaurantRead
+from ..menu_query import MenuQuery
 
 
 def serialize_dish(dish: Dish) -> DishRead:
@@ -19,6 +20,7 @@ def serialize_dish(dish: Dish) -> DishRead:
         cross_contact_note=dish.cross_contact_note, dietary_labels=dish.dietary_labels,
         preparation_scope=dish.preparation_scope, preparation_updated_at=dish.preparation_updated_at,
         content_approved_by=dish.content_approved_by,
+        bestseller=dish.bestseller, chef_special=dish.chef_special, nutrition=dish.nutrition,
     )
 
 
@@ -26,11 +28,11 @@ class CatalogService:
     def __init__(self, repository: CatalogRepository):
         self.repository = repository
 
-    def menu(self, restaurant_id: str, query: str, category: str | None, limit: int, offset: int, dish_ids: list[str] | None = None):
+    def menu(self, restaurant_id: str, query: str, category: str | None, limit: int, offset: int, dish_ids: list[str] | None = None, filters: MenuQuery | None = None):
         restaurant = self.repository.restaurant(restaurant_id)
         if restaurant is None:
             raise HTTPException(404, "Restaurant not found")
-        dishes, total = self.repository.dishes(restaurant_id, query, category, limit, offset, dish_ids)
+        dishes, total = self.repository.dishes(restaurant_id, query, category, limit, offset, dish_ids, filters)
         return MenuRead(
             restaurant=RestaurantRead.model_validate(restaurant),
             categories=self.repository.categories(restaurant_id),

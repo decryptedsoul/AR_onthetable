@@ -29,7 +29,7 @@ Identify the intended administrator account before creating application users/me
 
 Completed locally: authentication boundary, protected staff catalog/settings/category/draft/publish/unpublish/availability/archive APIs, audit records, staff sign-in and basic catalog editor. Published dishes must be unpublished before draft edits. The current editor guards multi-portion dishes rather than silently replacing their portions; full multi-portion editing and draft preview are still pending.
 
-Media upload/validation/approval and Supabase storage policies are not implemented or configured yet. Do not claim P2 complete until these and role provisioning, actual login integration, publication gating and hosted PostgreSQL verification pass. New P2 changes remain local until the phase report and user-approved push.
+Media upload/validation/approval and Supabase storage policies are not implemented or configured yet. Do not claim P2 complete until these and role provisioning and actual login integration pass. The user subsequently authorized separate phase checkpoint pushes; P2 source was pushed as 56df0d5 on deploy/ar-onthetable-render. Production migrations, credentials and deployments remain unchanged.
 
 ## Verification isolation
 

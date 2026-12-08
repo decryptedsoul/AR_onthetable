@@ -60,9 +60,18 @@ Supabase provisioning: user authorized a dedicated project; AR on the Table is A
 
 Remaining P2 work: multi-portion editor and draft preview, category rename UI, media upload/validation/approval and storage policies, administrator identity/membership and non-owner runtime-role provisioning, real login verification, freshness evidence and hosted PostgreSQL checks. The intended initial administrator email has been requested; no invitation email was sent or membership assigned. No service-role key or password belongs in chat or frontend configuration.
 
-Approval gate: finish and test P2, report results, then wait for explicit approval before pushing it. P2 has not been pushed or deployed. The user's subsequent instruction explicitly starts P3 locally while outstanding owner inputs/P2 work are tracked; it does not approve pushing either phase.
+Source checkpoint: on 8 December 2026 the user explicitly requested pushing the phases one by one. P2 checkpoint [56df0d5](https://github.com/decryptedsoul/AR_onthetable/commit/56df0d5ea0f975ea7ab9e0ef3eec1cb244f10900) was pushed first on deploy/ar-onthetable-render after standalone snapshot tests. [P2 hosted verification](https://github.com/decryptedsoul/AR_onthetable/actions/runs/48001648954) passed before the P3 push, including actual PostgreSQL and browser checks. P2 remains incomplete against its full acceptance criteria. No production deployment was requested or performed.
 
+## Owner deliverables and P3 local work
 
-## Source push authorization
+The [owner checklist](./OWNER_DELIVERABLES.md) separates business/content/assets/human acceptance from engineering responsibilities, with immediate and phase-specific inputs. Administrator identity, approved launch content, photo rights, scope decisions and durable hosting selection remain owner inputs; secrets are not requested in chat.
 
-On 8 December 2026 the user authorized publishing current phase work packages one by one. P2 is an implementation checkpoint, not full phase acceptance. Media uploads, staff provisioning, multi-portion editing and real-account verification remain open. No production deployment is authorized by this push.
+P3 started at the user's request: bounded composable API filters for dietary labels, same-portion price ranges, spice, preparation time, confirmed availability, restaurant-selected bestseller and allergen declarations; URL-preserved controls/active chips/reset; dish photos when supplied; explicit availability/allergen uncertainty; portion price ranges, declared diet/merchandising labels and optional supplied nutrition. Missing facts do not become positive matches or fake ratings.
+
+The current three-state allergen vocabulary has no confirmed-absence status. Exclusion therefore returns no certified matches by default; an explicit include-unknown option returns only unknown/missing declarations and keeps warnings visible, while known Contains/May contain records remain excluded. A restaurant-approved absence representation requires an explicit contract decision before any allergen-free claim is possible.
+
+P3 remains partial: review ratings await P6, real content/photographs await restaurant approval, and full category/filter acceptance and hosted PostgreSQL evidence are still tracked. The user authorized a separate P3 checkpoint push after P2 verification; a source push does not close these acceptance gaps. No live database or deployment change was made.
+
+Latest local verification on 8 December 2026: 34 backend tests passed; one PostgreSQL integration test skipped without TEST_POSTGRES_URL. All 12 browser tests passed across phone/tablet/desktop, including decimal currency conversion, filter combinations, URL/reload/reset behavior, unknown-allergen handling, axe and overflow checks. Frontend lint and TypeScript/production build pass. New PostgreSQL JSON-filter coverage is written but not executed locally or on hosted CI. The deferred 3D chunk warning remains unchanged.
+
+Live deployments are unchanged by this local baseline work.

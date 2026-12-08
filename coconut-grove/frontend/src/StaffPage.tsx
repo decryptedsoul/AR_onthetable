@@ -79,7 +79,7 @@ export default function StaffPage() {
       available: form.get('available') === 'yes', spice_level: number('spice'), preparation_min: number('prep_min'), preparation_max: number('prep_max'),
       preparation_scope: String(form.get('prep_scope')) || null, preparation_updated_at: new Date().toISOString(),
       cross_contact_note: form.get('cross_contact'), dietary_labels: form.getAll('diet'),
-      position: selected?.position || 0,
+      bestseller: form.get('bestseller') === 'on', chef_special: form.get('chef_special') === 'on', nutrition: selected?.nutrition || null, position: selected?.position || 0,
       allergen_states: Object.fromEntries(allergens.map(name => [name, form.get('allergen_' + name)])),
       portions: [{label: form.get('portion'), quantity: form.get('quantity'), price_minor: number('price')}],
     });
@@ -136,6 +136,7 @@ export default function StaffPage() {
             <fieldset><legend>Allergen declarations</legend>{allergens.map(name => <label key={name}>{name.replaceAll('_', ' ')}<select name={'allergen_' + name} defaultValue={selected?.allergen_states?.[name] || 'unknown'}><option value="unknown">Unknown — confirm with staff</option><option value="contains">Contains</option><option value="may_contain">May contain</option></select></label>)}</fieldset>
             <label>Cross-contact notes<textarea name="cross_contact" maxLength={2000} defaultValue={selected?.cross_contact_note}/></label>
             <fieldset><legend>Restaurant-approved dietary labels</legend>{['vegetarian', 'vegan', 'halal', 'gluten_free', 'dairy_free'].map(diet => <label className="staff-checkbox" key={diet}><input type="checkbox" name="diet" value={diet} defaultChecked={selected?.dietary_labels?.includes(diet)}/>{diet.replaceAll('_', ' ')}</label>)}</fieldset>
+            <fieldset><legend>Restaurant selections</legend><label className="staff-checkbox"><input type="checkbox" name="bestseller" defaultChecked={selected?.bestseller}/>Bestseller</label><label className="staff-checkbox"><input type="checkbox" name="chef_special" defaultChecked={selected?.chef_special}/>Chef's Special</label></fieldset>
             <label>Portion label<input name="portion" required maxLength={80} defaultValue={selected?.portions[0]?.label || 'Single'}/></label>
             <label>Portion quantity<input name="quantity" maxLength={240} defaultValue={selected?.portions[0]?.quantity}/></label>
             <label>Price in paisa (100 paisa = Rs. 1)<input name="price" type="number" min={0} max={1000000000} step={1} defaultValue={selected?.portions[0]?.price_minor ?? ''}/></label>

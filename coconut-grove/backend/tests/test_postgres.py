@@ -16,6 +16,7 @@ from sqlalchemy.exc import DBAPIError
 from app.config import BACKEND_DIR, Settings
 from app.database import build_engine
 from app.import_menu import import_published_menu, SOURCE_FILE
+from app.seed_demo import seed_demo_catalog
 from app.main import create_app
 from app.models import CatalogEditor, Dish, Portion, Restaurant
 
@@ -46,6 +47,7 @@ class PostgresTests(unittest.TestCase):
                 self.assertGreater(len(longest), 100)
                 self.assertIsNotNone(session.get(Dish, longest))
                 self.assertIsNotNone(session.get(Portion, longest + "-listed"))
+                seed_demo_catalog(session)
                 # Owner provisioning is distinct from the non-owner runtime path.
                 session.add(CatalogEditor(role_name=schema, restaurant_id="coconut-grove"))
                 session.add(Restaurant(id="policy-other", name="Other tenant", location="Test", instagram_url="", currency="PKR"))
@@ -84,6 +86,11 @@ class PostgresTests(unittest.TestCase):
                 menu = client.get("/api/v1/restaurants/coconut-grove/menu").json()
                 self.assertEqual(menu["total"], 166)
                 self.assertEqual(client.get("/api/v1/restaurants/coconut-grove/dishes/burger").status_code, 404)
+                filtered = client.get("/api/v1/restaurants/grove-demo/menu", params={"dietary": "vegan", "spice_max": 1, "price_max": 50000})
+                self.assertEqual(filtered.status_code, 200)
+                self.assertGreater(filtered.json()["total"], 0)
+                self.assertTrue(all("vegan" in dish["dietary_labels"] for dish in filtered.json()["dishes"]))
+                self.assertEqual(client.get("/api/v1/restaurants/grove-demo/menu", params={"exclude_allergens": "milk"}).json()["total"], 0)
             # Exercise reverse migrations against an empty catalog without data loss.
             with engine.begin() as connection:
                 connection.execute(text("DELETE FROM portions"))

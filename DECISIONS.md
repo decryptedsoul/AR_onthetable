@@ -2,6 +2,20 @@
 
 This file records significant planning and implementation decisions and their tradeoffs. A React/FastAPI website prototype exists; actual AR and physical-device validation remain pending.
 
+### Begin P3 locally while keeping P2 and owner inputs explicit
+
+**Date:** 2026-12-08
+
+**Status:** User authorized separate P2 and P3 checkpoint pushes on 2026-12-08; no deployment approval inferred
+
+**Files:** [Owner deliverables](./OWNER_DELIVERABLES.md), [Menu query](./coconut-grove/backend/app/menu_query.py), [Filters](./coconut-grove/frontend/src/MenuFilters.tsx)
+
+In the context of the user's request for their deliverables and implementation of the next phase,
+facing outstanding P2 provisioning/media work and incomplete restaurant facts,
+we documented owner responsibilities and started P3's composable discovery/UI work using explicit unknown semantics and URL state,
+to progress independent menu features without falsely closing P2,
+accepting deferred ratings/content acceptance and an unresolved confirmed-allergen-absence contract while preserving the user approval gate for pushes.
+
 ### Dedicated Free Supabase project for authentication and media
 
 **Date:** 2026-12-07

@@ -8,6 +8,15 @@ AllergenState = Literal["contains", "may_contain", "unknown"]
 DIETS = ("vegetarian", "vegan", "halal", "gluten_free", "dairy_free")
 
 
+class Nutrition(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    serving: str = Field(min_length=1, max_length=240)
+    calories: float = Field(ge=0, le=100000)
+    protein_g: float = Field(ge=0, le=10000)
+    carbs_g: float = Field(ge=0, le=10000)
+    fat_g: float = Field(ge=0, le=10000)
+
+
 class DishContent(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     available: bool | None = None
@@ -18,6 +27,9 @@ class DishContent(BaseModel):
     preparation_scope: str | None = Field(default=None, max_length=300)
     preparation_updated_at: AwareDatetime | None = None
     content_approved_by: str | None = Field(default=None, max_length=160)
+    bestseller: bool = False
+    chef_special: bool = False
+    nutrition: Nutrition | None = None
 
     @model_validator(mode="after")
     def configured_values(self):

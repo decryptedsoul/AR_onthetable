@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from ..repositories.catalog import CatalogRepository
 from ..schemas import ARRead, DishRead, MenuRead, ReviewsRead
 from ..services.catalog import CatalogService
-from pydantic import StringConstraints
+from ..menu_query import MenuQuery
 
 router = APIRouter(prefix="/api/v1/restaurants/{restaurant_id}", tags=["Menu"])
 
@@ -27,13 +27,9 @@ Catalog = Annotated[CatalogService, Depends(get_catalog)]
 @router.get("/menu", response_model=MenuRead)
 def menu(
     restaurant_id: str, catalog: Catalog,
-    q: Annotated[str, Query(max_length=100)] = "",
-    category: Annotated[str | None, Query(max_length=100)] = None,
-    limit: Annotated[int, Query(ge=1, le=100)] = 24,
-    offset: Annotated[int, Query(ge=0)] = 0,
-    dish_ids: Annotated[list[Annotated[str, StringConstraints(max_length=200)]] | None, Query(max_length=100)] = None,
+    filters: Annotated[MenuQuery, Query()],
 ):
-    return catalog.menu(restaurant_id, q, category, limit, offset, dish_ids)
+    return catalog.menu(restaurant_id, filters.q, filters.category, filters.limit, filters.offset, filters.dish_ids, filters)
 
 
 @router.get("/dishes/{dish_id}", response_model=DishRead)
