@@ -28,6 +28,6 @@ Follow the [application setup guide](./coconut-grove/README.md). Build the front
 
 ## Current boundaries
 
-Published menu prices are third-party references and need restaurant confirmation. Complete ingredients, preparation times, spice levels and measured portions remain pending. The 3D avocado is a labeled CC0 sample, not a restaurant dish. Actual dish AR requires approved models, measured servings and physical-device testing. Accounts, staff publishing, verified reviews and live kitchen integrations are planned.
+Published menu prices are third-party references and need restaurant confirmation. Complete ingredients, preparation times, spice levels and measured portions remain pending. The Preview page shows a plated-dish scan in interactive 3D. It is not linked to a menu item or calibrated for AR; links from menu items still show the labeled CC0 avocado demo. Actual dish AR requires approved models, measured servings and physical-device testing. Accounts, staff publishing, verified reviews and live kitchen integrations are planned.
 
 Local environments, databases, generated builds and browser-review captures are excluded from version control. The setup guide includes production-build and backend-test commands. PostgreSQL/container execution and native phone AR remain unverified.
