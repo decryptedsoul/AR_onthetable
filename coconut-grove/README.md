@@ -6,6 +6,8 @@ See [architecture and scaling](./ARCHITECTURE.md) for boundaries, concurrency an
 
 For hosted setup, follow the [Vercel and Neon deployment guide](./DEPLOYMENT_VERCEL_NEON.md), including both Vercel projects, database migration/import, environment variables and post-deployment checks.
 
+For the requested split hosting, use [Vercel frontend and Render backend](./DEPLOYMENT_VERCEL_RENDER.md) instead. The API uses PostgreSQL on Render; the frontend receives its public API origin at build time.
+
 See the [design review](./DESIGN_REVIEW.md) for the typography, mobile navigation, touch-target, loading-state and reduced-motion improvements, plus their validation and deliberate design tradeoffs.
 
 ## Requirements
@@ -76,6 +78,23 @@ For existing PostgreSQL hosting, set `DATABASE_URL=postgresql+psycopg://...` in 
 Docker/PostgreSQL execution is unverified here because Docker is unavailable. No hosting upload or deployment was attempted. The retained Sites registration is only a static frontend target and cannot run the Python backend.
 
 ## Checks
+
+Frontend lint, design-token contrast and isolated browser journeys:
+
+```powershell
+cd frontend
+npm.cmd ci
+npm.cmd run lint
+npm.cmd run test:tokens
+npx.cmd playwright install chromium
+# Windows: choose the backend environment interpreter explicitly.
+$env:BACKEND_PYTHON = (Resolve-Path '../backend/.venv/Scripts/python.exe').Path
+npm.cmd run test:e2e -- --workers=2
+```
+
+On Linux/macOS use npm/npx and set BACKEND_PYTHON to the backend virtual environment's absolute Python path, or use an activated environment. Browser tests create a temporary catalog and start their own API/Vite servers on 8011/5173; stop other services on those ports first. They do not test against the live catalog.
+
+The PostgreSQL integration test requires TEST_POSTGRES_URL pointing to a dedicated disposable test database; it is skipped without that variable. Never set it to the production database. The GitHub Actions workflow supplies PostgreSQL 17 and runs migration/import/idempotence/long-ID/API checks there. RLS tests will be added with P1 policies; they are not implemented by this baseline.
 
 ```powershell
 cd frontend

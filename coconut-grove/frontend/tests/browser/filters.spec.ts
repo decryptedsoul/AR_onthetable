@@ -1,0 +1,37 @@
+import {expect, test} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+test('combined filters survive reload, clear safely and do not invent allergen safety', async ({page}) => {
+  await page.goto('/menu?table=12');
+  await expect(page.getByText('166 dishes to explore', {exact: true})).toBeVisible();
+  await page.getByRole('searchbox').fill('Butterfly Prawn');
+  await expect(page.locator('.dish-card')).toHaveCount(1);
+  await page.getByText('Filter dishes', {exact: true}).click();
+  await page.getByLabel('Minimum price (Rs.)', {exact: true}).fill('1.10');
+  await expect(page).toHaveURL(/price_min=110/);
+  await page.getByLabel('Maximum price (Rs.)', {exact: true}).fill('2000');
+  await expect(page).toHaveURL(/price_max=200000/);
+  await expect(page.locator('.dish-card')).toHaveCount(1);
+  await page.reload();
+  await expect(page.getByRole('searchbox')).toHaveValue('Butterfly Prawn');
+  await expect(page.locator('.dish-card')).toHaveCount(1);
+  await page.getByText('Filter dishes', {exact: true}).click();
+  await page.getByLabel('Maximum price (Rs.)', {exact: true}).fill('1000');
+  await expect(page.getByRole('heading', {name: 'No dishes found'})).toBeVisible();
+  await page.getByRole('button', {name: 'Clear filters', exact: true}).click();
+  await expect(page.getByText('166 dishes to explore', {exact: true})).toBeVisible();
+  await expect(page).toHaveURL(/table=12/);
+  const milk = page.getByRole('checkbox', {name: 'milk', exact: true});
+  await milk.click();
+  await expect(milk).toBeChecked();
+  await expect(page.getByRole('heading', {name: 'No dishes found'})).toBeVisible();
+  const unknown = page.getByRole('checkbox', {name: 'Include unknown declarations for staff confirmation', exact: true});
+  await unknown.click();
+  await expect(unknown).toBeChecked();
+  await expect(page.getByText('166 dishes to explore', {exact: true})).toBeVisible();
+  await expect(page.locator('.dish-card').first()).toContainText('Allergen information unconfirmed');
+  const audit = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(audit.violations).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({path: test.info().outputPath('menu-filters.png')});
+});

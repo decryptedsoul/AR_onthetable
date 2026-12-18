@@ -18,6 +18,7 @@ var/
 .env
 .env.*
 !.env.example
+supabase/.temp/
 
 # Local archives and editor/system files
 *.tar

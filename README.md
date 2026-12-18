@@ -10,16 +10,24 @@ Follow the [application setup guide](./coconut-grove/README.md). Build the front
 
 ## Project documents
 
+- [Your inputs and approvals checklist](./OWNER_DELIVERABLES.md)
+- [Supabase project and staff setup](./coconut-grove/SUPABASE_SETUP.md)
+- [Phase implementation progress](./IMPLEMENTATION_STATUS.md)
+- [Full phased website plan covering all 51 PBIs](./WEBSITE_PHASED_PLAN.md)
+- [Phase ownership and acceptance traceability](./WEBSITE_PHASE_TRACEABILITY.csv)
+- [Application review and goal based functional release plan](./FUNCTIONAL_RELEASE_PLAN.md)
+- [Reassessed PBI execution backlog](./AR_Menu_PBI_Reviewed.csv)
 - [Goals and requirements](./PROJECT_REQUIREMENTS.md)
 - [AR implementation plan](./AR_IMPLEMENTATION_PLAN.md)
 - [Architecture and future scaling](./coconut-grove/ARCHITECTURE.md)
 - [Vercel and Neon deployment guide](./coconut-grove/DEPLOYMENT_VERCEL_NEON.md)
+- [Vercel frontend and Render backend deployment](./coconut-grove/DEPLOYMENT_VERCEL_RENDER.md)
 - [Current pages, content sources and preview boundaries](./coconut-grove/PAGE_UPDATE.md)
 - [Brand palette](./COLOR_PALETTE.md)
 - [Decision log](./DECISIONS.md)
 
 ## Current boundaries
 
-Published menu prices are third-party references and need restaurant confirmation. Complete ingredients, preparation times, spice levels and measured portions remain pending. The 3D avocado is a labeled CC0 sample, not a restaurant dish. Actual dish AR requires approved models, measured servings and physical-device testing. Accounts, staff publishing, verified reviews and live kitchen integrations are planned.
+Published menu prices are third-party references and need restaurant confirmation. Complete ingredients, preparation times, spice levels and measured portions remain pending. The Preview page shows a plated-dish scan in interactive 3D. It is not linked to a menu item or calibrated for AR; links from menu items still show the labeled CC0 avocado demo. Actual dish AR requires approved models, measured servings and physical-device testing. Accounts, staff publishing, verified reviews and live kitchen integrations are planned.
 
 Local environments, databases, generated builds and browser-review captures are excluded from version control. The setup guide includes production-build and backend-test commands. PostgreSQL/container execution and native phone AR remain unverified.

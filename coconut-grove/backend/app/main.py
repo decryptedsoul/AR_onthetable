@@ -10,6 +10,8 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from .api.routes import router
+from .api.staff import router as staff_router
+from .auth import SupabaseVerifier
 from .config import Settings
 from .database import build_engine
 
@@ -27,11 +29,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app = FastAPI(title="Coconut Grove API", version="0.2.0", lifespan=lifespan)
     app.state.engine = engine
+    app.state.staff_verifier = SupabaseVerifier(settings.supabase_url) if settings.supabase_url else None
     app.add_middleware(GZipMiddleware, minimum_size=1000)
     if settings.cors_origins:
         app.add_middleware(
             CORSMiddleware, allow_origins=list(settings.cors_origins),
-            allow_methods=["GET"], allow_headers=["Accept", "Content-Type"],
+            allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"], allow_headers=["Accept", "Content-Type", "Authorization"],
         )
 
     @app.exception_handler(SQLAlchemyError)
@@ -50,6 +53,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return {"status": "ready"}
 
     app.include_router(router)
+    app.include_router(staff_router)
 
     # Reserve the API namespace so unknown endpoints never return frontend HTML.
     @app.api_route("/api/{path:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"])
@@ -61,6 +65,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         @app.get("/", include_in_schema=False)
         @app.get("/menu", include_in_schema=False)
         @app.get("/preview", include_in_schema=False)
+        @app.get("/staff", include_in_schema=False)
         def frontend_page():
             return FileResponse(settings.frontend_dir / "index.html", headers={"Cache-Control": "no-cache"})
 

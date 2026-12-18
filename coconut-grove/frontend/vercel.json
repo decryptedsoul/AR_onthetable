@@ -5,6 +5,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     { "source": "/menu", "destination": "/index.html" },
-    { "source": "/preview", "destination": "/index.html" }
+    { "source": "/preview", "destination": "/index.html" },
+    { "source": "/staff", "destination": "/index.html" }
   ]
 }

@@ -1,6 +1,7 @@
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
+from .content import DishContent
 
 
 class RestaurantRead(BaseModel):
@@ -10,6 +11,8 @@ class RestaurantRead(BaseModel):
     location: str
     instagram_url: str
     currency: str
+    logo_url: str = ""
+    hours: str = ""
 
 
 class CategoryRead(BaseModel):
@@ -26,7 +29,7 @@ class PortionRead(BaseModel):
     price_minor: int | None = Field(default=None, ge=0)
 
 
-class DishRead(BaseModel):
+class DishRead(DishContent):
     id: str
     name: str
     description: str
