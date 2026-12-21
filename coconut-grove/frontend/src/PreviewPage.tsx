@@ -10,8 +10,14 @@ declare module 'react' {
   namespace JSX { interface IntrinsicElements { 'model-viewer': ViewerProps; } }
 }
 
+const distances = new Map([
+  ['penne-arrabbiata', 114],
+  ['fries', 109],
+  ['vegetable-fried-rice', 104],
+]);
+
 export default function PreviewPage({name,file}: {name:string; file:string}) {
-  const distance = file === 'penne-arrabbiata' ? 104 : file === 'fries' ? 100 : 91;
+  const distance = distances.get(file) ?? 91;
   const orbit = '23deg 34deg ' + distance + '%';
   const viewer = useRef<ModelViewerElement>(null);
   const [status,setStatus] = useState<'loading'|'ready'|'error'>('loading');

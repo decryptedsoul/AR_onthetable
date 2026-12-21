@@ -1,0 +1,50 @@
+{
+  "chicken-jalapeno-burger.glb": {
+    "before": [
+      9213,
+      8365,
+      9562
+    ],
+    "after": [
+      8928,
+      6422,
+      6254
+    ]
+  },
+  "fries.glb": {
+    "before": [
+      9471,
+      9422,
+      9490
+    ],
+    "after": [
+      5351,
+      5945,
+      6397
+    ]
+  },
+  "penne-arrabbiata.glb": {
+    "before": [
+      7556,
+      9104,
+      8392
+    ],
+    "after": [
+      5027,
+      5808,
+      5533
+    ]
+  },
+  "vegetable-fried-rice.glb": {
+    "before": [
+      10399,
+      10952,
+      11393
+    ],
+    "after": [
+      7795,
+      7870,
+      8857
+    ]
+  }
+}

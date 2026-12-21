@@ -1,0 +1,102 @@
+[
+  {
+    "file": "chicken-jalapeno-burger.glb",
+    "stage": "web",
+    "bytes": 5143004,
+    "triangles": 125200,
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "chicken-jalapeno-burger.glb",
+    "stage": "cleaned",
+    "bytes": 2034156,
+    "triangles": 81488,
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "chicken-jalapeno-burger.glb",
+    "stage": "after",
+    "bytes": 1520428,
+    "triangles": 50060,
+    "errors": 0,
+    "warnings": 0,
+    "openEdges": 0
+  },
+  {
+    "file": "fries.glb",
+    "stage": "web",
+    "bytes": 7410764,
+    "triangles": 185612,
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "fries.glb",
+    "stage": "cleaned",
+    "bytes": 2132000,
+    "triangles": 78582,
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "fries.glb",
+    "stage": "after",
+    "bytes": 1830920,
+    "triangles": 60122,
+    "errors": 0,
+    "warnings": 0,
+    "openEdges": 0
+  },
+  {
+    "file": "penne-arrabbiata.glb",
+    "stage": "web",
+    "bytes": 4740924,
+    "triangles": 99805,
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "penne-arrabbiata.glb",
+    "stage": "cleaned",
+    "bytes": 1585244,
+    "triangles": 49890,
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "penne-arrabbiata.glb",
+    "stage": "after",
+    "bytes": 1421644,
+    "triangles": 39850,
+    "errors": 0,
+    "warnings": 0,
+    "openEdges": 0
+  },
+  {
+    "file": "vegetable-fried-rice.glb",
+    "stage": "web",
+    "bytes": 4952964,
+    "triangles": 111566,
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "vegetable-fried-rice.glb",
+    "stage": "cleaned",
+    "bytes": 1853516,
+    "triangles": 65806,
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "vegetable-fried-rice.glb",
+    "stage": "after",
+    "bytes": 1507832,
+    "triangles": 44830,
+    "errors": 0,
+    "warnings": 0,
+    "openEdges": 0
+  }
+]
