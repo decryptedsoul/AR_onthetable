@@ -2,6 +2,12 @@
 
 This file records significant planning and implementation decisions and their tradeoffs. A React/FastAPI website prototype exists; actual AR and physical-device validation remain pending.
 
+### Model-only public menu
+
+**Date:** 2026-12-21
+
+For the requested mobile 3D-only experience, we replaced the public intro, catalog and sample preview with a [four-scan menu](./coconut-grove/frontend/src/MenuPage.tsx). One live viewer and rendered thumbnails avoid downloading every GLB at startup. This supersedes the separate public pages and discovery controls; the backend and staff catalog remain intact. Adding a public dish now requires a model, poster and menu entry. No real-world scale or AR placement is implied.
+
 ### Begin P3 locally while keeping P2 and owner inputs explicit
 
 **Date:** 2026-12-08
