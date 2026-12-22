@@ -34,20 +34,33 @@ test('menu has no automated WCAG AA violations or horizontal overflow', async ({
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test('pitch connects the partner story, text menu and live dish', async ({page}) => {
+test('Dine 3D story tells the problem and opens partner dishes in the viewer', async ({page}) => {
   await page.goto('/?table=12#about');
   await expect(page.locator('#about')).toBeFocused();
-  await page.getByRole('button',{name:'Original scan'}).click();
-  await expect(page.locator('.scan-story img')).toHaveAttribute('src','/assets/burger-scan.webp');
-  await page.getByRole('link',{name:'Explore the burger in 3D'}).click();
+  await expect(page).toHaveTitle(/Dine 3D/);
+  const story = page.locator('#about');
+  await expect(story.getByRole('heading',{name:'See your food before you order it.'})).toBeAttached();
+  await expect(story.locator('.qa li')).toHaveCount(4);
+  await expect(story.getByText('Eman Khalid')).toBeAttached();
+  await expect(page.locator('body')).not.toContainText(/\bAR\b|augmented|AR on the Table/i);
+  await story.getByRole('button',{name:'Open Fries in 3D'}).click();
   await expect(page.locator('#demo')).toBeFocused();
+  await expect(page.locator('h1')).toHaveText('Fries');
+  await expect(page).toHaveURL(/table=12.*fries/);
   await page.getByRole('button',{name:'Text menu'}).click();
   await expect(page.locator('model-viewer')).toHaveCount(0);
   await expect(page.locator('.dish-picker')).toBeHidden();
-  await page.locator('.paper-menu button').filter({hasText:'Fries'}).click();
-  await expect(page.locator('h1')).toHaveText('Fries');
+  await page.locator('.paper-menu button').filter({hasText:'Penne'}).click();
+  await expect(page.locator('h1')).toHaveText('Penne Arrabbiata');
   await page.getByRole('link',{name:'How it works'}).click();
-  await page.getByRole('link',{name:'Back to the 3D menu'}).click();
-  await expect(page.locator('h1')).toHaveText('Fries');
-  await expect(page).toHaveURL(/table=12.*fries#demo/);
+  await page.getByRole('button',{name:'Back to the 3D menu'}).click();
+  await expect(page.locator('h1')).toHaveText('Chicken Jalapeno Burger');
+  await expect(page).toHaveURL(/table=12/);
+});
+
+test('reduced motion shows the whole story without pinning', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/#about');
+  await expect(page.locator('#about')).not.toHaveAttribute('data-live');
+  for (const answer of await page.locator('.qa .answer').all()) await expect(answer).toBeVisible();
 });

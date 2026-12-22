@@ -1,0 +1,194 @@
+/* Dine 3D pitch story. Blue/orange are Dine 3D; green/gold appear only in the Coconut Grove partner scene. */
+.story { --pad: clamp(72px, 10vw, 140px); --wide: min(100%, 1200px); color: var(--blue); }
+.story > section { padding: var(--pad) max(var(--gutter), (100% - 1200px) / 2); }
+.story h2 { font: 400 clamp(42px, 5.6vw, 84px)/1.02 var(--serif); letter-spacing: -.02em; max-width: 17ch; }
+.story h3 { font: 400 clamp(24px, 2.2vw, 30px)/1.15 var(--serif); }
+.story p { line-height: 1.6; }
+.story button { background: none; border: 0; padding: 0; }
+.story svg { width: 20px; height: 20px; }
+.scene-blue { background: var(--blue); color: var(--ivory); }
+.scene-blue :focus-visible, .partner :focus-visible { outline-color: var(--ivory); }
+.story-link { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 28px; font-weight: 500; color: inherit; text-decoration: underline; text-underline-offset: 6px; }
+.story-link:hover { text-decoration-thickness: 2px; }
+
+/* Focal sequence: a dish name, the guest's questions, then the real plate answering them. */
+.focal { background: radial-gradient(ellipse at 30% 50%, #fffdf6, var(--ivory) 70%); }
+.story > .focal { padding: var(--pad) var(--gutter) 0; }
+.focal-stage {
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: center;
+  width: var(--wide); margin-inline: auto;
+}
+.plate-area { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.menu-card { width: min(100%, 460px); margin: 0; padding: clamp(18px, 2.4vw, 30px); background: #fdfcf8; border: 1px solid #e2ded2; border-radius: 6px; box-shadow: 0 18px 40px -24px rgba(32, 39, 34, .35); color: var(--ink); }
+.menu-card-name { font: 400 clamp(28px, 3vw, 40px)/1 var(--serif); text-align: center; padding-bottom: 14px; border-bottom: 1px solid #e2ded2; }
+.menu-card dl { margin: 10px 0 0; }
+.menu-card dl > div { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; padding: 8px 0; }
+.menu-card dt { grid-column: 1 / -1; font-size: 11px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; }
+.menu-card dd { margin: 0; font-size: 14px; line-height: 1.35; }
+.menu-card .price { font-variant-numeric: tabular-nums; align-self: end; }
+.menu-card figcaption { margin-top: 12px; font-size: 13px; color: var(--muted); text-align: center; }
+.plate-caption { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: 13px; color: var(--muted); }
+.turn { position: relative; width: 100%; aspect-ratio: 5 / 4; }
+.turn model-viewer { position: absolute; inset: 0; width: 100%; height: 100%; --poster-color: transparent; --progress-bar-height: 0; }
+.qa { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(14px, 2.6svh, 26px); }
+.qa li { display: grid; grid-template-columns: 30px 1fr; column-gap: 16px; }
+.tick {
+  grid-row: span 2; display: grid; place-items: center; width: 30px; height: 30px; margin-top: 2px;
+  border: 1.5px solid var(--blue); border-radius: 50%; color: var(--ivory); background: var(--blue);
+}
+.tick svg { width: 18px; height: 18px; stroke-width: 2.2; stroke-dasharray: 22; stroke-dashoffset: 0; }
+.q { font: 400 clamp(22px, 2.3vw, 32px)/1.15 var(--serif); }
+.qa-detail { display: grid; gap: 4px; margin-top: 6px; }
+.stat { font-size: 14px; color: var(--muted); }
+.stat strong { font: 400 clamp(24px, 2.2vw, 30px)/1 var(--serif); color: var(--orange); margin-right: 4px; }
+.answer { font-size: 15px; font-weight: 500; color: var(--ink); }
+.story[data-live] .focal[data-asked=false] .footnote { opacity: 0; }
+.footnote { transition: opacity .4s; margin-top: clamp(16px, 3svh, 30px); padding-left: 46px; font-size: 13px; color: var(--muted); }
+
+/* Live (motion allowed, script running): pin the stage and let scroll drive it. */
+.story[data-live] > .focal { height: 420svh; padding: 0 var(--gutter); }
+.focal { position: relative; }
+.story[data-live] .focal-stage { position: sticky; top: 0; height: 100svh; padding-block: clamp(20px, 5svh, 56px); }
+.story[data-live] .plate-area { display: grid; place-items: center; }
+.story[data-live] .plate-area > * { grid-area: 1 / 1; }
+.story[data-live] .menu-card { z-index: 1; transition: opacity .45s var(--ease), transform .7s var(--ease); }
+.story[data-live] .turn { clip-path: inset(100% 0 0 0); transition: clip-path .8s var(--ease); }
+.story[data-live] .focal[data-plate=true] .menu-card { opacity: 0; transform: translateY(-24px) scale(.94); pointer-events: none; }
+.story[data-live] .focal[data-plate=true] .turn { clip-path: inset(0); }
+.story[data-live] .qa li { transition: opacity .45s var(--ease), transform .55s var(--ease); }
+.story[data-live] .qa li[data-state=hidden] { opacity: 0; transform: translateY(14px); }
+.story[data-live] .qa-detail > * { grid-area: 1 / 1; transition: opacity .35s var(--ease); }
+.story[data-live] .answer { opacity: 0; }
+.story[data-live] .qa li[data-state=answered] .stat { opacity: 0; }
+.story[data-live] .qa li[data-state=answered] .answer { opacity: 1; }
+.story[data-live] .tick { background: transparent; transition: background .3s var(--ease); }
+.story[data-live] .tick svg { stroke-dashoffset: 22; transition: stroke-dashoffset .45s var(--ease) .1s; }
+.story[data-live] .qa li[data-state=answered] .tick { background: var(--blue); }
+.story[data-live] .qa li[data-state=answered] .tick svg { stroke-dashoffset: 0; }
+.story[data-live] .qa li[data-state=answered] .q { color: var(--muted); }
+
+/* Quiet supporting reveals: once, on entry. */
+.story[data-live] [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .5s var(--ease), transform .6s var(--ease); }
+.story[data-live] [data-reveal] > li { opacity: 0; transform: translateY(12px); transition: opacity .45s var(--ease), transform .55s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+.story[data-live] .is-in, .story[data-live] .is-in > li { opacity: 1; transform: none; }
+
+.payoff { text-align: center; background: var(--ivory); }
+.payoff h2 { margin-inline: auto; }
+.payoff p { margin-top: 18px; font-size: clamp(16px, 1.6vw, 19px); color: var(--muted); }
+
+/* Journey: one line runs through the four steps. */
+.journey ol, .roadmap ol {
+  list-style: none; padding: 0; margin-top: clamp(40px, 6vw, 72px);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; position: relative;
+}
+.journey ol::before, .roadmap ol::before {
+  content: ''; position: absolute; top: 19px; left: 20px; right: 20px; height: 2px;
+  background: var(--orange); transform-origin: left; transition: transform 1.1s var(--ease) .15s;
+}
+.story[data-live] .journey ol:not(.is-in)::before { transform: scaleX(0); }
+.step-dot {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 18px;
+  border-radius: 50%; background: var(--blue); border: 1.5px solid var(--ivory); font-weight: 500;
+}
+.journey li p, .roadmap li p { margin-top: 8px; max-width: 28ch; color: #dbe6f7; }
+.journey-note { margin-top: 48px; font-size: 15px; color: #dbe6f7; }
+
+/* Today vs Dine 3D. */
+.compare { background: var(--ivory); }
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: clamp(36px, 5vw, 60px); }
+.compare-grid > div { padding: clamp(22px, 3vw, 36px); border-radius: 14px; }
+.compare-grid p { margin-top: 10px; max-width: 40ch; }
+.compare-today { border: 1px dashed #aab3c4; color: var(--muted); }
+.compare-us { background: var(--blue); color: var(--ivory); }
+.compare-close { margin-top: clamp(36px, 5vw, 56px); font: 400 clamp(24px, 2.6vw, 34px)/1.25 var(--serif); max-width: 30ch; }
+
+/* Coconut Grove keeps its own green and gold. */
+.partner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center;
+  background: var(--green); color: var(--ivory);
+}
+.partner-copy img { margin-bottom: 22px; }
+.partner h2 { color: var(--ivory); max-width: 13ch; }
+.partner-copy p { margin-top: 18px; max-width: 46ch; }
+.partner-copy .partner-note { font-size: 13px; color: var(--gold); }
+.partner-dishes { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.partner-dishes button {
+  display: grid; gap: 6px; width: 100%; padding: 14px 14px 18px; text-align: center;
+  border: 1px solid #4f6e62; border-radius: 14px; background: #1d4a3f; color: var(--ivory);
+  font: 400 clamp(19px, 1.8vw, 24px)/1.15 var(--serif); transition: border-color .2s;
+}
+.partner-photo { display: block; }
+.partner-photo img { width: min(100%, 180px); margin-inline: auto; aspect-ratio: 1; object-fit: contain; transition: transform .35s var(--ease); }
+@media (hover: hover) {
+  .partner-dishes button:hover { border-color: var(--gold); }
+  .partner-dishes button:hover .partner-photo img { transform: translateY(-4px) scale(1.04); }
+}
+
+/* For restaurants. */
+.restaurants { background: var(--ivory); }
+.restaurants-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(32px, 6vw, 96px); margin-top: clamp(36px, 5vw, 60px); }
+.restaurants-grid h3 { font: 500 14px var(--sans); color: var(--muted); margin-bottom: 14px; }
+.restaurants-grid ul { list-style: none; padding: 0; margin: 0; }
+.restaurants-grid li { padding: 14px 0; border-top: 1px solid #cfd5df; font: 400 clamp(22px, 2.2vw, 30px)/1.2 var(--serif); }
+.restaurants-grid dl { margin: 0; }
+.restaurants-grid dt { padding-top: 14px; border-top: 1px solid #cfd5df; font: 400 clamp(22px, 2.2vw, 30px)/1.2 var(--serif); }
+.restaurants-grid dd { margin: 4px 0 16px; color: var(--ink); }
+
+/* Go-to-market: the line is filled only up to the stage in progress. */
+.roadmap ol::before { background: #5b86cc; }
+.roadmap ol::after {
+  content: ''; position: absolute; top: 19px; left: 20px; width: calc(25% - 34px); height: 2px;
+  background: var(--orange); transform-origin: left; transition: transform 1s var(--ease) .2s;
+}
+.story[data-live] .roadmap ol:not(.is-in)::after { transform: scaleX(0); }
+.roadmap .is-now .step-dot { background: var(--orange); border-color: var(--orange); }
+.roadmap li:not(.is-now) .step-dot { background: var(--blue); border-color: #8fb0e3; }
+.roadmap .now { display: inline-block; margin-top: 14px; padding: 4px 12px; border: 1px solid var(--ivory); border-radius: 40px; font-size: 13px; color: var(--ivory); }
+
+/* Team. */
+.team { background: var(--ivory); }
+.team ul { list-style: none; padding: 0; margin-top: clamp(32px, 5vw, 56px); display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 clamp(24px, 5vw, 80px); }
+.team li { padding: 16px 0; border-top: 1px solid #cfd5df; font: 400 clamp(28px, 3.6vw, 52px)/1.1 var(--serif); }
+
+/* The ask. */
+.ask { text-align: center; }
+.ask h2 { margin-inline: auto; }
+.ask p { margin: 22px auto 0; max-width: 46ch; font-size: clamp(16px, 1.6vw, 19px); color: #dbe6f7; }
+.ask-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 32px; }
+.ask-button { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 40px; background: var(--ivory); color: var(--blue); font-weight: 500; text-decoration: none; }
+
+@media (max-width: 760px) {
+  .story[data-live] > .focal { height: 380svh; padding: 0 16px; }
+  .focal-stage { grid-template-columns: 1fr; gap: 14px; }
+  .story[data-live] .focal-stage { align-content: start; padding-block: 16px; }
+  .plate-area { width: min(100%, 44svh); margin-inline: auto; }
+  .menu-card { padding: 14px 16px; }
+  .menu-card-name { font-size: 26px; padding-bottom: 8px; }
+  .menu-card dl > div { padding: 5px 0; }
+  .menu-card dd { font-size: 13px; }
+  .menu-card figcaption { margin-top: 6px; font-size: 12px; }
+  .qa { gap: clamp(8px, 1.6svh, 16px); }
+  .qa li { grid-template-columns: 24px 1fr; column-gap: 12px; }
+  .tick { width: 24px; height: 24px; }
+  .tick svg { width: 15px; height: 15px; }
+  .q { font-size: clamp(19px, 5.2vw, 23px); }
+  .qa-detail { margin-top: 2px; }
+  .stat, .answer { font-size: 13.5px; }
+  .stat strong { font-size: 21px; }
+  .footnote { padding-left: 36px; font-size: 12px; }
+  .journey ol, .roadmap ol { grid-template-columns: 1fr; gap: 26px; }
+  .journey ol::before, .roadmap ol::before { top: 20px; bottom: 20px; left: 19px; right: auto; width: 2px; height: auto; transform-origin: top; }
+  .story[data-live] .journey ol:not(.is-in)::before { transform: scaleY(0); }
+  .roadmap ol::after { top: 20px; left: 19px; width: 2px; height: 70px; transform-origin: top; }
+  .story[data-live] .roadmap ol:not(.is-in)::after { transform: scaleY(0); }
+  .journey li, .roadmap li { padding-left: 58px; position: relative; }
+  .step-dot { position: absolute; left: 0; top: 0; }
+  .compare-grid, .restaurants-grid, .partner, .team ul { grid-template-columns: 1fr; }
+  .partner-dishes { gap: 10px; }
+}
+@media (max-height: 620px) and (max-width: 760px) {
+  .menu-card figcaption, .footnote { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story *, .story *::before, .story *::after { transition: none !important; }
+}

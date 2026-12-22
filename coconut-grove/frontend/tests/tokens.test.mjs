@@ -9,7 +9,7 @@ function luminance(hex) {
     .map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
   return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
 }
-for (const [foreground, background] of [['green', 'ivory'], ['ink', 'ivory'], ['muted', 'ivory'], ['muted', 'surface'], ['gold', 'green'], ['ink', 'gold']]) {
+for (const [foreground, background] of [['green', 'ivory'], ['ink', 'ivory'], ['muted', 'ivory'], ['muted', 'surface'], ['gold', 'green'], ['ink', 'gold'], ['blue', 'ivory'], ['orange', 'ivory']]) {
   test(`${foreground} text on ${background} meets 4.5:1`, () => {
     const values = [luminance(tokens[foreground]), luminance(tokens[background])].sort((a, b) => b - a);
     const contrast = (values[0] + 0.05) / (values[1] + 0.05);

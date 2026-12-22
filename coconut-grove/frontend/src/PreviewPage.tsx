@@ -3,7 +3,7 @@ import type {DetailedHTMLProps, HTMLAttributes} from 'react';
 import type {ModelViewerElement} from '@google/model-viewer';
 
 type ViewerProps = DetailedHTMLProps<HTMLAttributes<ModelViewerElement>, ModelViewerElement> & {
-  src: string; alt: string; 'camera-controls': boolean; 'interaction-prompt': string;
+  src: string; alt: string; 'camera-controls'?: boolean; 'interaction-prompt': string; poster?: string; loading?: string;
   'touch-action': string; 'shadow-intensity': string; 'camera-orbit': string;
 };
 declare module 'react' {
@@ -17,8 +17,9 @@ const distances = new Map([
 ]);
 
 export default function PreviewPage({name,file}: {name:string; file:string}) {
-  const distance = distances.get(file) ?? 91;
-  const orbit = '23deg 34deg ' + distance + '%';
+  // Bring the camera in so the dish fills the larger stage; less on phones, where width is the limit.
+  const distance = Math.round((distances.get(file) ?? 91) * (matchMedia('(min-width: 851px)').matches ? .94 : .92));
+  const orbit = '23deg 62deg ' + distance + '%'; // Low three-quarter view, like seeing the plate from your seat.
   const viewer = useRef<ModelViewerElement>(null);
   const [status,setStatus] = useState<'loading'|'ready'|'error'>('loading');
   useEffect(() => {
