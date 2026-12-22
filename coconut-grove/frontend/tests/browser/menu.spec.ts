@@ -1,16 +1,17 @@
 ﻿import {expect, test} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test('only the four scans are selectable and the choice survives reload', async ({page}) => {
+test('only the five scans are selectable and the choice survives reload', async ({page}) => {
   await page.goto('/menu?table=12');
   const choices = page.getByRole('navigation').getByRole('button');
-  await expect(choices).toHaveCount(4);
+  await expect(choices).toHaveCount(5);
   const viewer = page.locator('.dish-view model-viewer');
   for (const [name, file] of [
     ['Chicken Jalapeno Burger','chicken-jalapeno-burger'],
     ['Penne Arrabbiata','penne-arrabbiata'],
     ['Fries','fries'],
     ['Vegetable Fried Rice','vegetable-fried-rice'],
+    ['Chicken Strips','chicken-strips'],
   ]) {
     await page.getByRole('button',{name,exact:true}).click();
     await expect(page.getByRole('heading',{name})).toBeVisible();
@@ -18,12 +19,12 @@ test('only the four scans are selectable and the choice survives reload', async 
     await expect(viewer).not.toHaveAttribute('ar');
   }
   await page.reload();
-  await expect(page.getByRole('heading',{level:1})).toHaveText('Vegetable Fried Rice');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Chicken Strips');
   await expect(page).toHaveURL(/table=12/);
   await page.getByRole('button',{name:'Next dish'}).click();
   await expect(page.getByRole('heading',{level:1})).toHaveText('Chicken Jalapeno Burger');
   await page.getByRole('button',{name:'Previous dish'}).click();
-  await expect(page.getByRole('heading',{level:1})).toHaveText('Vegetable Fried Rice');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Chicken Strips');
 });
 
 test('menu has no automated WCAG AA violations or horizontal overflow', async ({page}) => {

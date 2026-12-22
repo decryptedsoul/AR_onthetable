@@ -55,11 +55,11 @@
   padding: 6px 10px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line);
 }
 .dish-picker button {
-  display: grid; justify-items: center; gap: 2px; width: 84px; padding: 6px 4px; border-radius: 14px; border: 1px solid transparent;
-  font: 400 16px/1.1 var(--serif); white-space: nowrap; color: var(--blue);
+  display: grid; justify-items: center; gap: 2px; flex: 1 1 0; min-width: 0; max-width: 84px; padding: 6px 2px; border-radius: 14px; border: 1px solid transparent;
+  font: 400 clamp(13px, 3.9vw, 16px)/1.1 var(--serif); white-space: nowrap; color: var(--blue);
 }
 .dish-picker img {
-  order: -1; width: 58px; aspect-ratio: 1; object-fit: contain;
+  order: -1; width: min(58px, 100%); aspect-ratio: 1; object-fit: contain;
   filter: drop-shadow(0 6px 8px rgba(32, 39, 34, .18)); transition: transform .3s var(--ease);
 }
 .dish-picker [aria-pressed=true] { background: #e4ebf6; border-color: var(--blue); }
@@ -70,7 +70,7 @@
     grid-row: 2; grid-column: 1; flex-direction: column; justify-content: center; gap: 10px;
     padding: 16px 0 16px var(--gutter); border-top: 0;
   }
-  .dish-picker button { width: clamp(96px, 8vw, 124px); padding: 8px 6px; font-size: clamp(16px, 1.3vw, 20px); }
+  .dish-picker button { flex: none; max-width: none; width: clamp(96px, 8vw, 124px); padding: 8px 6px; font-size: clamp(16px, 1.3vw, 20px); }
   .dish-picker img { width: clamp(68px, 6vw, 92px); }
   .dish-view { grid-row: 2; grid-column: 2; }
 }

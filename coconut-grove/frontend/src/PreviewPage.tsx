@@ -14,6 +14,7 @@ const distances = new Map([
   ['penne-arrabbiata', 114],
   ['fries', 109],
   ['vegetable-fried-rice', 104],
+  ['chicken-strips', 112],
 ]);
 
 export default function PreviewPage({name,file}: {name:string; file:string}) {

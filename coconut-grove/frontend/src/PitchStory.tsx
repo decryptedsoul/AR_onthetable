@@ -190,7 +190,7 @@ export default function PitchStory({dishes, onPick}: {dishes: Dish[]; onPick: (i
         <img src="/assets/palm.svg" width="46" height="56" alt=""/>
         <h2 id="partner-title">Our first restaurant partner: Coconut Grove</h2>
         <p>Diners told us they want this: about 92% of the people we surveyed were open to the idea. The next proof had to come from a restaurant.</p>
-        <p>Coconut Grove, in PECHS, Karachi, is that restaurant. Four dishes from their kitchen are live on this site. PECHS lies between Tipu Sultan Road and Shahrah-e-Faisal, the area our respondents were most interested in.</p>
+        <p>Coconut Grove, in PECHS, Karachi, is that restaurant. Five dishes from their kitchen are live on this site. PECHS lies between Tipu Sultan Road and Shahrah-e-Faisal, the area our respondents were most interested in.</p>
         <p className="partner-note">Survey responses, not paid customers or completed sales.</p>
       </div>
       <ul className="partner-dishes" data-reveal>

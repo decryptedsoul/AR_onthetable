@@ -9,6 +9,7 @@ const dishes = [
   {id:'cg-pasta-noodles-rice-penne-arrabbiata', name:'Penne Arrabbiata', short:'Penne', file:'penne-arrabbiata'},
   {id:'cg-appetizers-fries', name:'Fries', short:'Fries', file:'fries'},
   {id:'cg-vegetable-fried-rice-vegetable-fried-rice', name:'Vegetable Fried Rice', short:'Fried Rice', file:'vegetable-fried-rice'},
+  {id:'cg-appetizers-chicken-strips', name:'Chicken Strips', short:'Strips', file:'chicken-strips'},
 ];
 
 export default function MenuPage() {
