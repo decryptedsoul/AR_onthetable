@@ -35,11 +35,15 @@ test('the menu lists five dishes and Explore opens each one with its details', a
 test('menu has no automated WCAG AA violations or horizontal overflow', async ({page}) => {
   await page.goto('/');
   await expect(page.getByRole('heading',{level:1})).toBeVisible();
+  // Reveal fades in the pitch below can be mid-transition; axe would read their half-transparent colours.
+  await page.evaluate(async () => { await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); await Promise.all(document.getAnimations().map(a => a.finished)); });
   const results = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(results.violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.goto('/menu?dish=cg-appetizers-fries');
   await expect(page.getByRole('heading',{level:1})).toHaveText('Pommes Frites');
+  // Reveal fades in the pitch below can be mid-transition; axe would read their half-transparent colours.
+  await page.evaluate(async () => { await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); await Promise.all(document.getAnimations().map(a => a.finished)); });
   expect((await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
