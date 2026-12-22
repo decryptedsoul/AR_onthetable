@@ -1,4 +1,4 @@
-import {expect, test} from '@playwright/test';
+﻿import {expect, test} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 test('only the four scans are selectable and the choice survives reload', async ({page}) => {
@@ -18,18 +18,36 @@ test('only the four scans are selectable and the choice survives reload', async 
     await expect(viewer).not.toHaveAttribute('ar');
   }
   await page.reload();
-  await expect(page.getByRole('heading')).toHaveText('Vegetable Fried Rice');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Vegetable Fried Rice');
   await expect(page).toHaveURL(/table=12/);
   await page.getByRole('button',{name:'Next dish'}).click();
-  await expect(page.getByRole('heading')).toHaveText('Chicken Jalapeno Burger');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Chicken Jalapeno Burger');
   await page.getByRole('button',{name:'Previous dish'}).click();
-  await expect(page.getByRole('heading')).toHaveText('Vegetable Fried Rice');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Vegetable Fried Rice');
 });
 
 test('menu has no automated WCAG AA violations or horizontal overflow', async ({page}) => {
   await page.goto('/');
-  await expect(page.getByRole('heading')).toBeVisible();
+  await expect(page.getByRole('heading',{level:1})).toBeVisible();
   const results = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(results.violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('pitch connects the partner story, text menu and live dish', async ({page}) => {
+  await page.goto('/?table=12#about');
+  await expect(page.locator('#about')).toBeFocused();
+  await page.getByRole('button',{name:'Original scan'}).click();
+  await expect(page.locator('.scan-story img')).toHaveAttribute('src','/assets/burger-scan.webp');
+  await page.getByRole('link',{name:'Explore the burger in 3D'}).click();
+  await expect(page.locator('#demo')).toBeFocused();
+  await page.getByRole('button',{name:'Text menu'}).click();
+  await expect(page.locator('model-viewer')).toHaveCount(0);
+  await expect(page.locator('.dish-picker')).toBeHidden();
+  await page.locator('.paper-menu button').filter({hasText:'Fries'}).click();
+  await expect(page.locator('h1')).toHaveText('Fries');
+  await page.getByRole('link',{name:'How it works'}).click();
+  await page.getByRole('link',{name:'Back to the 3D menu'}).click();
+  await expect(page.locator('h1')).toHaveText('Fries');
+  await expect(page).toHaveURL(/table=12.*fries#demo/);
 });
