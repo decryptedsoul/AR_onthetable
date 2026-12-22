@@ -1,30 +1,35 @@
 ﻿import {expect, test} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test('only the five scans are selectable and the choice survives reload', async ({page}) => {
+test('the menu lists five dishes and Explore opens each one with its details', async ({page}) => {
   await page.goto('/menu?table=12');
-  const choices = page.getByRole('navigation').getByRole('button');
-  await expect(choices).toHaveCount(5);
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Coconut Grove menu');
+  await expect(page.locator('.menu-list li')).toHaveCount(5);
   const viewer = page.locator('.dish-view model-viewer');
-  for (const [name, file] of [
-    ['Chicken Jalapeno Burger','chicken-jalapeno-burger'],
-    ['Penne Arrabbiata','penne-arrabbiata'],
-    ['Fries','fries'],
-    ['Vegetable Fried Rice','vegetable-fried-rice'],
-    ['Chicken Strips','chicken-strips'],
+  await expect(viewer).toHaveCount(0);
+  for (const [name, file, price, allergen] of [
+    ['Calabrian Chili Pomodoro','penne-arrabbiata','Rs 2,000','Gluten (wheat), milk (Parmesan).'],
+    ['Heritage Grain & Harvest Risotto-Style Rice','vegetable-fried-rice','Rs 1,800','celery may be present in stock'],
+    ['Crispy Chicken Goujons','chicken-strips','Rs 900','Gluten (wheat), eggs and milk.'],
+    ['Pommes Frites','fries','Rs 300','Cross-contact may occur during frying.'],
+    ['The Reserve Chuck Smash','chicken-jalapeno-burger','Rs 650','mustard (depending on sauce)'],
   ]) {
-    await page.getByRole('button',{name,exact:true}).click();
-    await expect(page.getByRole('heading',{name})).toBeVisible();
+    await page.getByRole('button',{name:'Explore '+name,exact:true}).click();
+    await expect(page.getByRole('heading',{level:1})).toHaveText(name);
+    await expect(page.getByRole('heading',{level:1})).toBeFocused();
     await expect(viewer).toHaveJSProperty('src','/models/'+file+'.glb');
     await expect(viewer).not.toHaveAttribute('ar');
+    await expect(page.locator('.dish-price')).toContainText(price);
+    await expect(page.locator('.allergens')).toContainText(allergen);
+    await page.getByRole('button',{name:'Explore more dishes'}).click();
+    await expect(page.getByRole('heading',{level:1})).toHaveText('Coconut Grove menu');
   }
-  await page.reload();
-  await expect(page.getByRole('heading',{level:1})).toHaveText('Chicken Strips');
   await expect(page).toHaveURL(/table=12/);
-  await page.getByRole('button',{name:'Next dish'}).click();
-  await expect(page.getByRole('heading',{level:1})).toHaveText('Chicken Jalapeno Burger');
-  await page.getByRole('button',{name:'Previous dish'}).click();
-  await expect(page.getByRole('heading',{level:1})).toHaveText('Chicken Strips');
+  await page.getByRole('button',{name:'Explore Pommes Frites'}).click();
+  await page.reload();
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Pommes Frites');
+  await page.goBack();
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Coconut Grove menu');
 });
 
 test('menu has no automated WCAG AA violations or horizontal overflow', async ({page}) => {
@@ -32,6 +37,10 @@ test('menu has no automated WCAG AA violations or horizontal overflow', async ({
   await expect(page.getByRole('heading',{level:1})).toBeVisible();
   const results = await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   expect(results.violations).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.goto('/menu?dish=cg-appetizers-fries');
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Pommes Frites');
+  expect((await new AxeBuilder({page}).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
@@ -44,18 +53,13 @@ test('Dine 3D story tells the problem and opens partner dishes in the viewer', a
   await expect(story.locator('.qa li')).toHaveCount(4);
   await expect(story.getByText('Eman Khalid')).toBeAttached();
   await expect(page.locator('body')).not.toContainText(/\bAR\b|augmented|AR on the Table/i);
-  await story.getByRole('button',{name:'Open Fries in 3D'}).click();
-  await expect(page.locator('#demo')).toBeFocused();
-  await expect(page.locator('h1')).toHaveText('Fries');
+  await story.getByRole('button',{name:'Open Pommes Frites in 3D'}).click();
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Pommes Frites');
+  await expect(page.getByRole('heading',{level:1})).toBeFocused();
   await expect(page).toHaveURL(/table=12.*fries/);
-  await page.getByRole('button',{name:'Text menu'}).click();
-  await expect(page.locator('.dish-view model-viewer')).toHaveCount(0);
-  await expect(page.locator('.dish-picker')).toBeHidden();
-  await page.locator('.paper-menu button').filter({hasText:'Penne'}).click();
-  await expect(page.locator('h1')).toHaveText('Penne Arrabbiata');
   await page.getByRole('link',{name:'How it works'}).click();
-  await page.getByRole('button',{name:'Back to the 3D menu'}).click();
-  await expect(page.locator('h1')).toHaveText('Chicken Jalapeno Burger');
+  await page.getByRole('button',{name:'Back to the menu'}).click();
+  await expect(page.getByRole('heading',{level:1})).toHaveText('Coconut Grove menu');
   await expect(page).toHaveURL(/table=12/);
 });
 

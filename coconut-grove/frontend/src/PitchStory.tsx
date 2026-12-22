@@ -47,7 +47,8 @@ function Arrow({up}: {up?: boolean}) {
   return <svg viewBox="0 0 24 24" aria-hidden="true" style={up ? {transform: 'rotate(-90deg)'} : undefined}><path d="M4 12h16m-7-7 7 7-7 7"/></svg>;
 }
 
-export default function PitchStory({dishes, onPick}: {dishes: Dish[]; onPick: (index: number) => void}) {
+export default function PitchStory({dishes, onPick}: {dishes: Dish[]; onPick: (id: string | null) => void}) {
+  const burger = dishes.find(d => d.file === 'chicken-jalapeno-burger')!;
   const root = useRef<HTMLDivElement>(null);
   const focal = useRef<HTMLElement>(null);
   const viewer = useRef<ModelViewerElement>(null);
@@ -139,9 +140,9 @@ export default function PitchStory({dishes, onPick}: {dishes: Dish[]; onPick: (i
           <div className="turn">
             {/* Same model file as the menu viewer, so it is usually already cached. Scroll turns the camera. */}
             <model-viewer ref={viewer} src="/models/chicken-jalapeno-burger.glb" poster="/models/chicken-jalapeno-burger.webp"
-              loading="lazy" alt="Coconut Grove’s Chicken Jalapeno Burger with fries and dip, turning on its plate"
+              loading="lazy" alt="Coconut Grove’s Reserve Chuck Smash with fries and dip, turning on its plate"
               camera-orbit={orbit(0)} touch-action="pan-y" shadow-intensity="0.65" interaction-prompt="none"/>
-            <p className="plate-caption">Coconut Grove’s Chicken Jalapeno Burger</p>
+            <p className="plate-caption">Coconut Grove’s Reserve Chuck Smash</p>
           </div>
         </div>
         <div className="qa-area">
@@ -163,7 +164,7 @@ export default function PitchStory({dishes, onPick}: {dishes: Dish[]; onPick: (i
     <section className="payoff" data-reveal>
       <h2 id="story-title">See your food before you order it.</h2>
       <p>Scan. Explore. Visualize. Order with confidence.</p>
-      <button className="story-link" onClick={() => onPick(0)}>Turn the burger yourself <Arrow up/></button>
+      <button className="story-link" onClick={() => onPick(burger.id)}>Turn the burger yourself <Arrow up/></button>
     </section>
 
     <section className="journey scene-blue" aria-labelledby="journey-title">
@@ -195,7 +196,7 @@ export default function PitchStory({dishes, onPick}: {dishes: Dish[]; onPick: (i
       </div>
       <ul className="partner-dishes" data-reveal>
         {dishes.map((dish, i) => <li key={dish.id} style={{'--i': i} as CSSProperties}>
-          <button aria-label={`Open ${dish.name} in 3D`} onClick={() => onPick(i)}>
+          <button aria-label={`Open ${dish.name} in 3D`} onClick={() => onPick(dish.id)}>
             <span className="partner-photo"><img loading="lazy" width="200" height="200" src={`/models/${dish.file}.webp`} alt=""/></span>
             <span>{dish.name}</span>
           </button>
@@ -240,7 +241,7 @@ export default function PitchStory({dishes, onPick}: {dishes: Dish[]; onPick: (i
       {contact.length > 0 && <div className="ask-actions" data-reveal>
         {contact.map(c => <a key={c.href} className="ask-button" href={c.href}>{c.label}</a>)}
       </div>}
-      <button className="story-link" onClick={() => onPick(0)}>Back to the 3D menu <Arrow up/></button>
+      <button className="story-link" onClick={() => onPick(null)}>Back to the menu <Arrow up/></button>
     </section>
   </div>;
 }
