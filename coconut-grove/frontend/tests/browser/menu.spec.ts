@@ -5,7 +5,7 @@ test('only the four scans are selectable and the choice survives reload', async 
   await page.goto('/menu?table=12');
   const choices = page.getByRole('navigation').getByRole('button');
   await expect(choices).toHaveCount(4);
-  const viewer = page.locator('model-viewer');
+  const viewer = page.locator('.dish-view model-viewer');
   for (const [name, file] of [
     ['Chicken Jalapeno Burger','chicken-jalapeno-burger'],
     ['Penne Arrabbiata','penne-arrabbiata'],
@@ -48,7 +48,7 @@ test('Dine 3D story tells the problem and opens partner dishes in the viewer', a
   await expect(page.locator('h1')).toHaveText('Fries');
   await expect(page).toHaveURL(/table=12.*fries/);
   await page.getByRole('button',{name:'Text menu'}).click();
-  await expect(page.locator('model-viewer')).toHaveCount(0);
+  await expect(page.locator('.dish-view model-viewer')).toHaveCount(0);
   await expect(page.locator('.dish-picker')).toBeHidden();
   await page.locator('.paper-menu button').filter({hasText:'Penne'}).click();
   await expect(page.locator('h1')).toHaveText('Penne Arrabbiata');

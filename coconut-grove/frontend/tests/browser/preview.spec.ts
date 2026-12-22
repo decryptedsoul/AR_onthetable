@@ -2,7 +2,7 @@
 
 test('unavailable dishes never open the sample or request an arbitrary model', async ({page}) => {
   await page.goto('/preview?dish=unlisted');
-  await expect(page.locator('model-viewer')).toHaveJSProperty('src','/models/chicken-jalapeno-burger.glb');
+  await expect(page.locator('.dish-view model-viewer')).toHaveJSProperty('src','/models/chicken-jalapeno-burger.glb');
   await expect(page.getByRole('heading',{level:1})).toHaveText('Chicken Jalapeno Burger');
 });
 
